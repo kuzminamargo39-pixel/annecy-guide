@@ -410,7 +410,7 @@
         .trip-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1s var(--ease); }
         .trip-cover img.contain { object-fit: cover; object-position: center 30%; }
         .trip-cover:hover img { transform: scale(1.05); }
-        .trip-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14,59,67,0) 25%, rgba(14,59,67,.93)); }
+        .trip-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14,59,67,0) 12%, rgba(14,59,67,.6) 48%, rgba(14,59,67,.96)); }
         .tc-body { display: grid; gap: 2px; padding: 18px; }
         .tc-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--glacier); }
         .tc-name { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1.05; }
@@ -826,6 +826,94 @@
         footer .foot-wave { position: absolute; left: 0; right: 0; top: 0; height: 14px; width: 100%; color: var(--snow); }
         @media (max-width: 760px) { footer .foot-grid { grid-template-columns: 1fr; } }
 
+
+        /* =========================================================
+           Motion — everything below is switched off by prefers-reduced-motion
+           ========================================================= */
+        /* scroll progress line under the header */
+        .progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 70; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--glacier), var(--lake-3) 60%, var(--ochre)); pointer-events: none; }
+
+        /* reveal on scroll */
+        .rv { opacity: 0; transform: translate3d(0, 28px, 0) scale(.985); transition: opacity .8s var(--ease) var(--d, 0s), transform .9s var(--ease) var(--d, 0s); will-change: opacity, transform; }
+        .rv.rv-left { transform: translate3d(-36px, 0, 0); }
+        .rv.rv-zoom { transform: scale(.94); }
+        .rv.in { opacity: 1; transform: none; }
+
+        /* panel title: words rise out of a mask */
+        .panel-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+        .panel-title .w > span { display: inline-block; transform: translateY(105%); animation: wordUp .9s var(--ease) forwards; animation-delay: calc(.08s + var(--i) * .07s); }
+        @keyframes wordUp { to { transform: none; } }
+        .eyebrow { animation: eyebrowIn .7s var(--ease) both; }
+        @keyframes eyebrowIn { from { opacity: 0; letter-spacing: .4em; } }
+
+        /* the lake-wave rule draws itself, then keeps rippling */
+        .wave path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: waveDraw 1.6s var(--ease) .35s forwards; }
+        @keyframes waveDraw { to { stroke-dashoffset: 0; } }
+        .wave { overflow: visible; }
+        .wave g { animation: waveDrift 9s linear infinite; }
+        @keyframes waveDrift { to { transform: translateX(-100px); } }
+
+        /* welcome timeline line grows */
+        .timeline::before { transform-origin: top; animation: lineGrow 1.6s var(--ease) .3s both; }
+        @keyframes lineGrow { from { transform: scaleY(0); } }
+        .event-dot { animation: dotPop .7s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(.5s + var(--n, 0) * .25s); }
+        @keyframes dotPop { from { transform: scale(0); } }
+
+        /* section-title icon bubble pops in with its title */
+        .h2.in .em, .h2.rv-done .em { animation: emPop .7s cubic-bezier(.3,1.6,.5,1) both .15s; }
+        @keyframes emPop { from { transform: scale(.3) rotate(-20deg); opacity: 0; } }
+
+        /* 3D tilt + light sheen on photo cards */
+        .tilt { transition: transform .5s var(--ease), box-shadow .35s var(--ease); }
+        .tilt.tilting { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); transition: transform .08s linear, box-shadow .35s var(--ease); }
+        .tilt::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.28), transparent 45%); border-radius: inherit; }
+        .tilt.tilting::after { opacity: 1; }
+        .place-card.tilt, .ski.tilt { position: relative; }
+
+        /* soft light that follows the pointer on dark panels */
+        .glow { position: relative; isolation: isolate; }
+        .glow::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(127,209,199,.22), transparent 60%); }
+        .glow:hover::before { opacity: 1; }
+
+        /* buttons: the arrow nudges, a light sweep crosses */
+        .btn { position: relative; overflow: hidden; }
+        .btn .ext { transition: transform .3s var(--ease); }
+        .btn:hover .ext { transform: translate(2px, -2px); }
+        .btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); transition: left .7s var(--ease); pointer-events: none; }
+        .btn:hover::after { left: 130%; }
+        .btn.ghost::after { background: linear-gradient(100deg, transparent, rgba(127,209,199,.35), transparent); }
+
+        /* map pins drop in one after another */
+        .pin-drop { animation: pinDrop .7s cubic-bezier(.3,1.5,.5,1) both; }
+        @keyframes pinDrop { from { transform: translateY(-40px) scale(.6); opacity: 0; } }
+
+        /* hero: parallax layer (moved from JS), scroll cue */
+        .hero-media { position: absolute; inset: -8% -3% -2% -3%; will-change: transform; }
+        .hero-inner { will-change: transform, opacity; }
+
+        /* footer marquee of places from the guide */
+        .marquee { position: relative; overflow: hidden; padding: 30px 0 34px; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 44px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        .marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: clamp(40px, 7vw, 96px); letter-spacing: -0.03em; line-height: 1; white-space: nowrap; padding: 0 .35em; color: transparent; -webkit-text-stroke: 1.5px rgba(127,209,199,.55); transition: color .4s, -webkit-text-stroke-color .4s; }
+        .marquee-track span:nth-child(3n+2) { font-family: var(--serif); font-style: italic; font-weight: 400; font-stretch: 100%; color: rgba(255,255,255,.9); -webkit-text-stroke: 0; letter-spacing: 0; }
+        .marquee-track span:hover { color: var(--glacier); -webkit-text-stroke-color: var(--glacier); }
+        .marquee-track i { align-self: center; width: .35em; height: .35em; font-size: clamp(40px, 7vw, 96px); flex: none; }
+        .marquee-track i::before { content: ""; display: block; width: 12px; height: 12px; margin: auto; border-radius: 50%; background: var(--ochre); }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+        footer { padding-top: 0; }
+        footer .foot-bottom { padding-right: 64px; }
+        footer .foot-wave { display: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .rv { opacity: 1 !important; transform: none !important; }
+            .panel-title .w > span { transform: none; }
+            .wave path { stroke-dashoffset: 0; }
+            .tilt { transform: none !important; }
+            .marquee-track { animation: none; }
+            .progress { display: none; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; }
             .hero-photo { animation: none; transform: none; }
@@ -1126,7 +1214,7 @@
         );
         const Wave = ({ className = "wave" }) => (
             <svg className={className} viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 7 Q 25 0 50 7 T 100 7 T 150 7 T 200 7 T 250 7 T 300 7 T 350 7 T 400 7 T 450 7 T 500 7 T 550 7 T 600 7 T 650 7 T 700 7 T 750 7 T 800 7 T 850 7 T 900 7 T 950 7 T 1000 7 T 1050 7 T 1100 7 T 1150 7 T 1200 7" fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
+                <g><path pathLength="1" d="M0 7 Q 25 0 50 7 T 100 7 T 150 7 T 200 7 T 250 7 T 300 7 T 350 7 T 400 7 T 450 7 T 500 7 T 550 7 T 600 7 T 650 7 T 700 7 T 750 7 T 800 7 T 850 7 T 900 7 T 950 7 T 1000 7 T 1050 7 T 1100 7 T 1150 7 T 1200 7 T 1250 7 T 1300 7" fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke"/></g>
             </svg>
         );
         /* Shared section header: chapter number, title, lede, lake-wave rule */
@@ -1136,7 +1224,9 @@
                 <>
                     <p className="eyebrow"><span className="num">{String(i + 1).padStart(2, "0")}</span>{t.nav[i].label}</p>
                     <div className="panel-head">
-                        <h1 className="panel-title">{title}</h1>
+                        <h1 className="panel-title" aria-label={title}>
+                            {String(title).split(" ").map((w, i, a) => <React.Fragment key={i}><span className="w" aria-hidden="true"><span style={{ "--i": i }}>{w}</span></span>{i < a.length - 1 ? " " : ""}</React.Fragment>)}
+                        </h1>
                         {children}
                     </div>
                     <Wave />
@@ -1259,7 +1349,7 @@
                     <ol className="timeline" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                         {[["boost", o.boost], ["win", o.win]].map(([key, ev], i) => (
                             <li className="event" key={key} id={"event-" + key}>
-                                <div className="event-dot" aria-hidden="true">{i + 1}</div>
+                                <div className="event-dot" aria-hidden="true" style={{ "--n": i }}>{i + 1}</div>
                                 <article className="event-card">
                                     <div>
                                         <span className="event-when">{u.eventsWhen[i]}</span>
@@ -2019,7 +2109,7 @@
 
                     const c = H.map.campus;
                     L.marker([c.lat, c.lng], {
-                        icon: L.divIcon({ className: "ag-pin", html: '<div class="pin-campus">' + CAMPUS_SVG + '</div>', iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor: [0, -18] }),
+                        icon: L.divIcon({ className: "ag-pin", html: '<div class="pin-drop" style="animation-delay:.1s"><div class="pin-campus">' + CAMPUS_SVG + '</div></div>', iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor: [0, -18] }),
                         title: pick(c.name, lang), alt: pick(c.name, lang), zIndexOffset: 1000, riseOnHover: true
                     }).addTo(map).bindPopup('<div class="pop"><span class="pop-tag">' + escapeHtml(u.campus) + '</span><h4>' + escapeHtml(pick(c.name, lang)) + '</h4><div>' + escapeHtml(c.address) + '</div></div>');
 
@@ -2040,7 +2130,7 @@
                         btn.addEventListener("click", () => { map.closePopup(); showCardRef.current(r.id); });
                         pop.appendChild(btn);
                         markers.current[r.id] = L.marker([p.lat, p.lng], {
-                            icon: L.divIcon({ className: "ag-pin", html: '<div class="pin-dot ' + r.group + '"><b>' + (i + 1) + '</b></div>', iconSize: [26, 26], iconAnchor: [13, 26], popupAnchor: [0, -26] }),
+                            icon: L.divIcon({ className: "ag-pin", html: '<div class="pin-drop" style="animation-delay:' + (0.25 + i * 0.06).toFixed(2) + 's"><div class="pin-dot ' + r.group + '"><b>' + (i + 1) + '</b></div></div>', iconSize: [26, 26], iconAnchor: [13, 26], popupAnchor: [0, -26] }),
                             title: r.name, alt: r.name, riseOnHover: true
                         }).bindPopup(pop);
                     });
@@ -2255,6 +2345,165 @@
         }
 
         /* =====================================================================
+           Motion: reveal on scroll, count-up numbers, tilt, pointer glow, parallax
+           ===================================================================== */
+        const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const FINE_POINTER = matchMedia("(hover: hover) and (pointer: fine)").matches;
+        const REVEAL = [
+            [".on-page", ""], [".h2", "rv-left"], [".sub-lede", ""], [".event", ""], [".rental", ""], [".photo-card", ""], [".tip", ""],
+            [".ski", ""], [".trip-cover", "rv-zoom"], [".trip-hero-img", "rv-zoom"], [".trip-hero-text", ""], [".tb-title", "rv-left"],
+            [".mode", ""], [".hike-stats", ""], [".table-wrap", ""], [".check-list li", ""], [".num-list li", ""], [".place-card", ""],
+            [".place", ""], [".highlight", ""], [".photo-row", ""], [".tips-grid > div", ""], [".dish-chips", ""], [".fest li", ""],
+            [".trip-foot", ""], [".tier-side", "rv-left"], [".menu-item", ""], [".feature-card", ""], [".legend", ""], [".map-frame", "rv-zoom"],
+            [".map-legend", ""], [".group-head", "rv-left"], [".res", ""], [".compare-wrap", ""], [".listing-hero", ""], [".listing", ""],
+            [".budget-item", ""], [".tr-jump a", ""], [".tr-head", "rv-left"], [".fare", ""], [".tr-body", ""], [".recommend", "rv-zoom"],
+            [".soon-panel", "rv-zoom"], [".toolbar", ""], [".h-toolbar", ""], [".state-legend", ""]
+        ];
+        const COUNT = ".fare strong, .pass strong, .hike-stats dd, .res-price .from";
+
+        function countUp(el) {
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode()) && !/\d/.test(node.nodeValue)) {}
+            if (!node || /:\d/.test(node.nodeValue)) return;
+            const full = node.nodeValue;
+            const m = full.match(/\d+(?:[.,]\d+)?/);
+            if (!m) return;
+            const raw = m[0], sep = raw.includes(",") ? "," : ".", dec = (raw.split(/[.,]/)[1] || "").length;
+            const target = parseFloat(raw.replace(",", "."));
+            if (!(target > 0)) return;
+            const pad = raw.split(/[.,]/)[0].length;
+            const t0 = performance.now(), dur = 1100;
+            const fmt = (v) => { let x = v.toFixed(dec); if (sep === ",") x = x.replace(".", ","); const [i, f] = x.split(sep); return i.padStart(pad, "0") + (f !== undefined ? sep + f : ""); };
+            const step = (now) => {
+                const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+                node.nodeValue = full.replace(raw, fmt(target * e));
+                if (k < 1) requestAnimationFrame(step); else node.nodeValue = full;
+            };
+            node.nodeValue = full.replace(raw, fmt(0));
+            requestAnimationFrame(step);
+        }
+
+        function useMotion(deps) {
+            // reveal the content of the current tab as it scrolls into view
+            useLayoutEffect(() => {
+                if (REDUCED) return;
+                const root = document.getElementById("panel");
+                if (!root) return;
+                const seen = new Set(), pending = new Set();
+                const settle = (el) => { el.classList.remove("rv", "rv-left", "rv-zoom", "in"); el.style.removeProperty("--d"); };
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach(en => {
+                        if (!en.isIntersecting) return;
+                        const el = en.target;
+                        io.unobserve(el);
+                        pending.delete(el);
+                        el.classList.add("in");
+                        el.querySelectorAll?.(COUNT).forEach(countUp);
+                        if (el.matches(COUNT)) countUp(el);
+                        // once revealed, hand the element back to its own styles (hover etc.)
+                        setTimeout(() => { settle(el); if (el.classList.contains("h2")) el.classList.add("rv-done"); }, 1400);
+                    });
+                }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+                REVEAL.forEach(([sel, extra]) => {
+                    root.querySelectorAll(sel).forEach(el => {
+                        if (seen.has(el) || el.closest(".rv")) return;
+                        seen.add(el);
+                        const sibs = el.parentElement ? [...el.parentElement.children].filter(c => c.matches(sel)) : [el];
+                        el.style.setProperty("--d", (Math.min(sibs.indexOf(el), 5) * 0.08) + "s");
+                        el.classList.add("rv");
+                        if (extra) el.classList.add(extra);
+                        pending.add(el);
+                        io.observe(el);
+                    });
+                });
+                // fast scrolls and jumps can skip over elements: whatever is already above
+                // the viewport is shown at once, so nothing is ever left invisible
+                let raf = 0;
+                const sweep = () => {
+                    raf = 0;
+                    pending.forEach(el => {
+                        const r = el.getBoundingClientRect();
+                        if (r.bottom < window.innerHeight * 0.2) { io.unobserve(el); pending.delete(el); settle(el); }
+                    });
+                };
+                const onScroll = () => { if (!raf) raf = requestAnimationFrame(sweep); };
+                window.addEventListener("scroll", onScroll, { passive: true });
+                // anything not revealed yet when the content changes must never stay hidden
+                return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); pending.forEach(settle); };
+            }, deps);
+
+            // tilt + sheen on photo cards, light that follows the pointer on dark panels
+            useEffect(() => {
+                if (REDUCED || !FINE_POINTER) return;
+                const root = document.getElementById("panel");
+                if (!root) return;
+                root.querySelectorAll(".trip-cover, .photo-card, .place-card, .ski").forEach(el => el.classList.add("tilt"));
+                root.querySelectorAll(".recommend, .listing-hero, .feature-card, .event-card, .fare.hi").forEach(el => el.classList.add("glow"));
+                let active = null;
+                const onMove = (e) => {
+                    const t = e.target.closest?.(".tilt");
+                    if (active && active !== t) { active.classList.remove("tilting"); active.style.setProperty("--rx", "0deg"); active.style.setProperty("--ry", "0deg"); }
+                    active = t;
+                    if (t) {
+                        const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+                        const max = t.classList.contains("trip-cover") ? 9 : 4;
+                        t.classList.add("tilting");
+                        t.style.setProperty("--ry", ((x - .5) * max) + "deg");
+                        t.style.setProperty("--rx", ((.5 - y) * max) + "deg");
+                        t.style.setProperty("--mx", (x * 100) + "%");
+                        t.style.setProperty("--my", (y * 100) + "%");
+                    }
+                    const g = e.target.closest?.(".glow");
+                    if (g) { const r = g.getBoundingClientRect(); g.style.setProperty("--gx", (e.clientX - r.left) + "px"); g.style.setProperty("--gy", (e.clientY - r.top) + "px"); }
+                };
+                const onLeave = () => { if (active) { active.classList.remove("tilting"); active.style.setProperty("--rx", "0deg"); active.style.setProperty("--ry", "0deg"); active = null; } };
+                root.addEventListener("pointermove", onMove);
+                root.addEventListener("pointerleave", onLeave);
+                return () => { root.removeEventListener("pointermove", onMove); root.removeEventListener("pointerleave", onLeave); };
+            }, deps);
+        }
+
+        // Hero parallax and the scroll progress line: one rAF loop, transforms only
+        function useScrollFx() {
+            useEffect(() => {
+                if (REDUCED) return;
+                const media = document.querySelector(".hero-media"), inner = document.querySelector(".hero-inner"), bar = document.querySelector(".progress");
+                let mx = 0, my = 0, raf = 0;
+                const paint = () => {
+                    raf = 0;
+                    const y = window.scrollY, h = window.innerHeight;
+                    if (y < h * 1.2) {
+                        if (media) media.style.transform = `translate3d(${mx * -14}px, ${y * 0.35 + my * -10}px, 0)`;
+                        if (inner) { inner.style.transform = `translate3d(0, ${y * 0.18}px, 0)`; inner.style.opacity = String(Math.max(0, 1 - y / (h * 0.5))); }
+                    }
+                    const max = document.documentElement.scrollHeight - h;
+                    if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+                };
+                const req = () => { if (!raf) raf = requestAnimationFrame(paint); };
+                const onPointer = (e) => { if (window.scrollY > window.innerHeight) return; mx = e.clientX / window.innerWidth - .5; my = e.clientY / window.innerHeight - .5; req(); };
+                window.addEventListener("scroll", req, { passive: true });
+                window.addEventListener("resize", req);
+                if (FINE_POINTER) window.addEventListener("pointermove", onPointer, { passive: true });
+                paint();
+                return () => { window.removeEventListener("scroll", req); window.removeEventListener("resize", req); window.removeEventListener("pointermove", onPointer); cancelAnimationFrame(raf); };
+            }, []);
+        }
+
+        /* Places named in the guide, scrolling past at the bottom of every page */
+        const MARQUEE = ["Annecy", "Lac d'Annecy", "Talloires", "Roc de Chère", "Menthon-Saint-Bernard", "Duingt", "Chamonix", "Mer de Glace", "Genève", "Lyon", "Chambéry", "La Clusaz", "Le Grand-Bornand", "Col de la Forclaz"];
+        const Marquee = () => {
+            const items = [...MARQUEE, ...MARQUEE];
+            return (
+                <div className="marquee" aria-hidden="true">
+                    <div className="marquee-track">
+                        {items.map((p, i) => <React.Fragment key={i}><span>{p}</span><i /></React.Fragment>)}
+                    </div>
+                </div>
+            );
+        };
+
+        /* =====================================================================
            App
            ===================================================================== */
         const TAB_IDS = data.en.nav.map(n => n.id);
@@ -2278,6 +2527,8 @@
             const scrollReq = useRef(false);
             const indRef = useRef(null);
             const t = data[lang], u = ui[lang];
+            useMotion([tab, lang, foodCat]);
+            useScrollFx();
 
             useEffect(() => { document.documentElement.lang = lang; try { localStorage.setItem("ag-lang", lang); } catch (e) {} }, [lang]);
             useEffect(() => {
@@ -2385,6 +2636,7 @@
             return (
                 <>
                     <a className="skip" href="#panel" onClick={(e) => { e.preventDefault(); goTab(tab); document.getElementById("panel")?.focus(); }}>{u.skip}</a>
+                    <div className="progress" aria-hidden="true" />
                     <header className={"topbar" + (solid ? " solid" : "")}>
                         <a className="brand" href="#orientation" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Mark />{t.brand}</a>
                         <div className="top-actions">
@@ -2399,7 +2651,7 @@
                     </header>
 
                     <section className="hero">
-                        <picture><source srcSet="img/hero.webp" type="image/webp" /><img className="hero-photo" src="bg.jpg" alt="" fetchpriority="high" /></picture>
+                        <div className="hero-media"><picture><source srcSet="img/hero.webp" type="image/webp" /><img className="hero-photo" src="bg.jpg" alt="" fetchpriority="high" /></picture></div>
                         <div className="hero-inner">
                             {kicker && <p className="hero-kicker">{kicker}</p>}
                             <h1 className="hero-word" aria-label={t.heroTitle}>
@@ -2431,6 +2683,7 @@
 
                     <footer>
                         <Wave className="foot-wave" />
+                        <Marquee />
                         <div className="wrap">
                             <div className="foot-grid">
                                 <div>
