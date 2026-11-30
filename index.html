@@ -16,8 +16,8 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
     <!-- Content sections kept in their own files so colleagues' content is easy to update -->
-    <script src="data/food.js"></script>
-    <script src="data/housing.js"></script>
+    <script src="data/food.js?v=2026-11-30"></script>
+    <script src="data/housing.js?v=2026-11-30"></script>
 
     <style>
         /* Palette: the lake (deep teal + glacier turquoise), Alpine snow,
@@ -395,6 +395,19 @@
         .feature-card .hours p { margin-top: 12px; font-size: 14px; }
         .feature-card .pricepill { display: inline-block; margin-left: 8px; font-family: var(--display); font-size: 16px; color: var(--glacier); }
         @media (max-width: 760px) { .feature-card { grid-template-columns: 1fr; padding: 22px; } }
+        .menu-item.has-photo { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 20px; align-items: start; }
+        .mi-photos { position: relative; }
+        .mi-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: var(--mist); box-shadow: var(--shadow-1); }
+        .mi-photos img + img { position: absolute; width: 58%; right: -10px; bottom: -14px; border: 3px solid var(--snow); border-radius: 10px; }
+        .menu-item.has-photo:has(img + img) { padding-bottom: 28px; }
+        @media (max-width: 560px) {
+            .menu-item.has-photo { grid-template-columns: 1fr; gap: 12px; }
+            .mi-photos img { aspect-ratio: 16 / 10; }
+            .mi-photos img + img { width: 42%; right: 10px; bottom: -16px; }
+        }
+        .tip-photo { margin: 14px 0 0; max-width: 240px; }
+        .tip-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow-1); }
+        .tip-photo figcaption { font-size: 12.5px; color: var(--slate); margin-top: 6px; }
         .cat-intro { color: var(--slate); font-size: 17px; margin: -8px 0 26px; max-width: 60ch; }
         .empty { padding: 48px; border: 1.5px dashed var(--stone); border-radius: var(--r-lg); text-align: center; color: var(--slate); }
         .empty p { margin: 0 0 16px; }
@@ -1093,10 +1106,19 @@
         /* ---------- Food & Shopping ---------- */
         function MenuItem({ item, lang }) {
             const name = pick(item.name, lang);
-            return (
-                <li className="menu-item" id={"food-" + slug(pick(item.name, "en"))}>
+            const text = (
+                <>
                     <div className="menu-row"><h4>{name}</h4><span className="dots" aria-hidden="true" /><span className="price">{item.price}</span></div>
                     <p>{pick(item.desc, lang)}</p>
+                </>
+            );
+            if (!item.photos?.length) return <li className="menu-item" id={"food-" + slug(pick(item.name, "en"))}>{text}</li>;
+            return (
+                <li className="menu-item has-photo" id={"food-" + slug(pick(item.name, "en"))}>
+                    <div className="mi-photos">
+                        {item.photos.map((ph, i) => <img key={i} src={ph.src} alt={pick(ph.alt, lang) + " — " + name} loading="lazy" decoding="async" width="148" height="111" />)}
+                    </div>
+                    <div>{text}</div>
                 </li>
             );
         }
@@ -1122,6 +1144,7 @@
                             <h3>{pick(tier.title, lang)}</h3>
                             <p>{pick(tier.range, lang)}</p>
                             {tier.tip && <div className="tier-tip"><span aria-hidden="true">💡</span>{pick(tier.tip.label, lang)}: {tier.tip.text}</div>}
+                            {tier.tip?.photo && <figure className="tip-photo"><img src={tier.tip.photo.src} alt={pick(tier.tip.photo.alt, lang) + " — " + tier.tip.text} loading="lazy" decoding="async" /><figcaption>{tier.tip.text}</figcaption></figure>}
                         </div>
                         <ul className="menu">{tier.items.map((it, i) => <MenuItem key={i} item={it} lang={lang} />)}</ul>
                     </section>
