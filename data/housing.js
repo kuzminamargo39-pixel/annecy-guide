@@ -224,6 +224,12 @@
         id: "novel", group: "fjt",
         name: "Le Novel",
         address: "26 chemin du Maquis, Annecy",
+        /* from the residence's own page (fjtromainsnovel.fr/fjt-novel/), checked 30/11/2026 */
+        notice: {
+          label: L("Temporarily closed", "Fermeture temporaire"),
+          text: L("According to the residence's website, Le Novel is closed for restructuring until 30 September 2028. Check with the residence before applying.",
+                  "D'après le site de la résidence, Le Novel est fermé pour restructuration jusqu'au 30 septembre 2028. Renseignez-vous auprès de la résidence avant de candidater.")
+        },
         links: [{ label: L("fjtromainsnovel.fr"), url: "https://fjtromainsnovel.fr/fjt-novel/" }],
         priceFrom: 365,
         price: [L("Studios 519–535€"), L("Rooms 365€", "Chambres 365 €")].concat(FJT_FEES),
