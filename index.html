@@ -20,6 +20,7 @@
     <script src="data/housing.js?v=2026-11-30"></script>
     <script src="data/activities.js?v=2026-11-30"></script>
     <script src="data/trips.js?v=2026-11-30"></script>
+    <script src="data/transport.js?v=2026-11-30"></script>
 
     <style>
         /* Palette: the lake (deep teal + glacier turquoise), Alpine snow,
@@ -513,6 +514,65 @@
         .trip-foot .btn svg { width: 18px; height: 18px; }
         .trip-foot .btn.ghost { background: var(--paper); }
 
+        /* ---------- Transportation ---------- */
+        .tr-jump { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 64px; }
+        .tr-jump a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-md); background: var(--paper); border: 1px solid var(--stone); text-decoration: none; color: var(--granite); font-weight: 650; box-shadow: var(--shadow-1); transition: border-color .2s, transform .25s var(--ease); }
+        .tr-jump a:hover { border-color: var(--lake-2); transform: translateY(-2px); color: var(--granite); }
+        .tr-jump small { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 17px; color: var(--geranium); line-height: 1; margin-bottom: 2px; }
+        .tr-jump-ico { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--glacier-soft); color: var(--lake); display: grid; place-items: center; }
+        .tr-jump-ico svg { width: 22px; height: 22px; }
+        @media (max-width: 900px) { .tr-jump { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 400px) { .tr-jump a { padding: 12px; gap: 10px; font-size: 14px; } .tr-jump-ico { width: 34px; height: 34px; } }
+
+        .tr-section { padding: 56px 0; border-top: 1px solid var(--stone); scroll-margin-top: 140px; }
+        .tr-section:first-of-type { border-top: 0; padding-top: 0; }
+        .tr-head { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 26px; }
+        .tr-ico { width: 64px; height: 64px; border-radius: 20px; background: var(--lake); color: #fff; display: grid; place-items: center; }
+        .tr-ico svg { width: 32px; height: 32px; }
+        .tr-num { margin: 0; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--geranium); line-height: 1; }
+        .tr-head h2 { font-family: var(--display); font-weight: 750; font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -0.025em; line-height: 1.05; margin: 4px 0 8px; color: var(--lake); }
+        .tr-lede { margin: 0; font-size: 17.5px; color: var(--slate); max-width: 60ch; }
+        @media (max-width: 560px) { .tr-head { grid-template-columns: 48px minmax(0, 1fr); gap: 14px; } .tr-ico { width: 48px; height: 48px; border-radius: 14px; } .tr-ico svg { width: 26px; height: 26px; } }
+
+        .fare-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 26px; }
+        .fare { display: grid; gap: 4px; align-content: start; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-md); padding: 16px 18px; text-decoration: none; color: var(--granite); }
+        .fare-label { font-size: 13px; font-weight: 700; color: var(--slate); }
+        .fare strong { font-family: var(--display); font-size: 32px; font-weight: 750; letter-spacing: -0.03em; color: var(--lake); line-height: 1.05; font-variant-numeric: tabular-nums; }
+        .fare-note { font-size: 14px; color: var(--slate); display: inline-flex; align-items: center; gap: 6px; }
+        .fare.hi { background: var(--lake); border-color: var(--lake); color: #fff; }
+        .fare.hi .fare-label { color: var(--glacier); }
+        .fare.hi strong { color: #fff; }
+        .fare.hi .fare-note { color: #D6EBE7; }
+        .fare.airport strong { font-size: 24px; }
+        .fare.airport:hover { border-color: var(--lake-2); color: var(--granite); }
+
+        .tr-body.with-side { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+        @media (max-width: 860px) { .tr-body.with-side { grid-template-columns: 1fr; } }
+        .tr-points li { font-size: 16px; }
+        .tr-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .see-also { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; font-size: 14px; color: var(--slate); font-weight: 600; }
+        .see-also .chip { font-size: 13.5px; padding: 7px 13px; min-height: 36px; }
+        .passport { display: flex; gap: 12px; align-items: center; margin-top: 16px; padding: 14px 18px; border-radius: var(--r-md); background: var(--geranium-soft); color: var(--geranium-ink); font-weight: 600; }
+        .safety { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 4px; }
+        .safety ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+        .safety li { padding: 6px 12px; border-radius: 999px; background: var(--ochre-soft); color: var(--ochre-ink); font-weight: 600; font-size: 14px; }
+        .tr-side { display: grid; gap: 14px; }
+        .tr-place { margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-md); padding: 10px; }
+        .tr-place img { width: 120px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+        .tr-place figcaption { font-size: 14px; color: var(--slate); }
+        .tr-place figcaption strong { display: block; font-family: var(--display); font-size: 17px; color: var(--lake); }
+        .tr-map { display: block; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-md); overflow: hidden; text-decoration: none; color: var(--lake); }
+        .tr-map img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 40%; }
+        .tr-map span { display: flex; align-items: center; gap: 6px; padding: 12px 14px; font-weight: 650; font-size: 14px; }
+        .tr-map:hover span { text-decoration: underline; }
+
+        .recommend { margin-top: 24px; border-radius: var(--r-lg); background: var(--lake); color: #fff; padding: 34px; position: relative; overflow: hidden; }
+        .recommend h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(32px, 4vw, 48px); margin: 0 0 18px; }
+        .recommend ol { margin: 0; padding: 0; list-style: none; counter-reset: r; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; }
+        .recommend li { counter-increment: r; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.14); color: #E2F0ED; }
+        .recommend li::before { content: counter(r, decimal-leading-zero); font-family: var(--display); font-weight: 700; color: var(--glacier); }
+        @media (max-width: 760px) { .recommend ol { grid-template-columns: 1fr; } .recommend { padding: 24px; } }
+
         /* ---------- Food & Shopping ---------- */
         .legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 12px; }
         .legend div { display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: var(--slate); white-space: nowrap; }
@@ -995,7 +1055,7 @@
 
         const FOOD = window.FOOD_DATA || null;
         const HOUSING = window.HOUSING_DATA || null;
-        const READY = { orientation: true, activities: true, trips: true, food: !!FOOD, housing: !!HOUSING };
+        const READY = { orientation: true, activities: true, trips: true, food: !!FOOD, housing: !!HOUSING, transport: !!window.TRANSPORT_DATA };
 
         /* ---------- helpers ---------- */
         const pick = (v, lang) => (v && typeof v === "object" && !Array.isArray(v) && ("en" in v)) ? (v[lang] ?? v.en) : v;
@@ -1083,6 +1143,11 @@
                     out.push({ tab: "trips", id: "trip-" + tr.id + "-" + p.id, title: pick(p.name, lang), sub: pick(tr.name, lang) + " · " + pick(b.title, lang) })));
             });
             else t.trips.items.forEach(i => out.push({ tab: "trips", id: "trip-" + i.id, title: i.name, sub: i.desc }));
+            if (window.TRANSPORT_DATA) window.TRANSPORT_DATA.sections.forEach(sec => {
+                out.push({ tab: "transport", id: "tr-" + sec.id, title: pick(sec.title, lang), sub: pick(sec.lede, lang) });
+                (sec.prices || []).forEach(p => out.push({ tab: "transport", id: "tr-" + sec.id, title: pick(p.label, lang), sub: (lang === "en" ? p.en : p.value) + " · " + pick(sec.title, lang) }));
+                (sec.links || []).forEach(l => out.push({ tab: "transport", id: "tr-" + sec.id, title: l.label, sub: pick(sec.title, lang) }));
+            });
             if (FOOD) FOOD.categories.forEach(c => {
                 const items = c.tiers ? c.tiers.flatMap(x => x.items) : c.items;
                 items.forEach(i => out.push({ tab: "food", cat: c.id, id: "food-" + slug(pick(i.name, "en")), title: pick(i.name, lang), sub: `${i.price} · ${pick(c.short || c.label, lang)}` }));
@@ -1495,6 +1560,111 @@
                             </footer>
                         </article>
                     ))}
+                </div>
+            );
+        }
+
+        /* ---------- Transportation (content in data/transport.js) ---------- */
+        const TRANSPORT = window.TRANSPORT_DATA || null;
+        function Transport({ t, lang, goTo }) {
+            const T = TRANSPORT, Lb = T.labels;
+            const title = t.nav.find(n => n.id === "transport").label;
+            return (
+                <div className="wrap panel">
+                    <PanelHead t={t} tab="transport" title={title}>
+                        <p className="panel-lede">{pick(T.intro, lang)}</p>
+                    </PanelHead>
+
+                    <nav className="tr-jump" aria-label={title}>
+                        {T.sections.map((s, i) => (
+                            <a key={s.id} href={"#tr-" + s.id} onClick={(e) => { e.preventDefault(); scrollToId("tr-" + s.id); }}>
+                                <span className="tr-jump-ico"><ModeIcon mode={s.mode} /></span>
+                                <span><small>{String(i + 1).padStart(2, "0")}</small>{pick(s.title, lang)}</span>
+                            </a>
+                        ))}
+                    </nav>
+
+                    {T.sections.map((s, i) => (
+                        <section className="tr-section" key={s.id} id={"tr-" + s.id} aria-labelledby={"tr-h-" + s.id}>
+                            <div className="tr-head">
+                                <span className="tr-ico"><ModeIcon mode={s.mode} /></span>
+                                <div>
+                                    <p className="tr-num">{String(i + 1).padStart(2, "0")}</p>
+                                    <h2 id={"tr-h-" + s.id}>{pick(s.title, lang)}</h2>
+                                    <p className="tr-lede">{pick(s.lede, lang)}</p>
+                                </div>
+                            </div>
+
+                            {s.prices && (
+                                <div className="fare-cards" aria-label={pick(Lb.prices, lang)}>
+                                    {s.prices.map((p, k) => (
+                                        <div className={"fare" + (p.highlight ? " hi" : "")} key={k}>
+                                            <span className="fare-label">{pick(p.label, lang)}</span>
+                                            <strong>{lang === "en" ? p.en : p.value}</strong>
+                                            {p.note && <span className="fare-note">{pick(p.note, lang)}</span>}
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {s.airports && (
+                                <div className="fare-cards">
+                                    {s.airports.map((a, k) => (
+                                        <a className="fare airport" key={k} href={a.url} target="_blank" rel="noreferrer">
+                                            <span className="fare-label">{pick(a.dist, lang)}</span>
+                                            <strong>{pick(a.name, lang)}</strong>
+                                            <span className="fare-note">{a.url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")} <Ext /></span>
+                                        </a>
+                                    ))}
+                                </div>
+                            )}
+
+                            <div className={"tr-body" + (s.place || s.map ? " with-side" : "")}>
+                                <div>
+                                    <ul className="dot-list tr-points">{s.points.map((x, k) => <li key={k}>{pick(x, lang)}</li>)}</ul>
+                                    {s.safety && (
+                                        <div className="safety">
+                                            <strong>{pick(s.safety.label, lang)}:</strong>
+                                            <ul>{s.safety.items.map((x, k) => <li key={k}>{pick(x, lang)}</li>)}</ul>
+                                        </div>
+                                    )}
+                                    {s.warn && <div className="passport" role="note"><span aria-hidden="true">🛂</span>{pick(s.warn, lang)}</div>}
+                                    {s.links && (
+                                        <div className="tr-links">
+                                            {s.links.map(l => <a key={l.url} className="btn" href={l.url} target="_blank" rel="noreferrer">{l.label} <Ext /></a>)}
+                                        </div>
+                                    )}
+                                    {s.cross && (
+                                        <div className="see-also">
+                                            <span>{pick(Lb.seeAlso, lang)}:</span>
+                                            {s.cross.map((c, k) => <button type="button" key={k} className="chip" onClick={() => goTo(c.tab, c.id)}>{pick(c.label, lang)} →</button>)}
+                                        </div>
+                                    )}
+                                </div>
+                                {(s.place || s.map) && (
+                                    <aside className="tr-side">
+                                        {s.place && (
+                                            <figure className="tr-place">
+                                                <img src={s.place.img} alt={pick(s.place.alt, lang)} loading="lazy" decoding="async" />
+                                                <figcaption><strong>{s.place.name}</strong>{s.place.address}</figcaption>
+                                            </figure>
+                                        )}
+                                        {s.map && (
+                                            <a className="tr-map" href={s.map.img} target="_blank" rel="noreferrer">
+                                                <img src={s.map.img} alt={pick(s.map.alt, lang)} loading="lazy" decoding="async" />
+                                                <span>{pick(Lb.openMap, lang)} <Ext /></span>
+                                            </a>
+                                        )}
+                                    </aside>
+                                )}
+                            </div>
+                        </section>
+                    ))}
+
+                    <section className="recommend" aria-labelledby="tr-rec">
+                        <h2 id="tr-rec">{pick(Lb.recommend, lang)}…</h2>
+                        <ol>{T.recommend.map((x, k) => <li key={k}>{pick(x, lang)}</li>)}</ol>
+                    </section>
                 </div>
             );
         }
@@ -2022,6 +2192,7 @@
                 }
             };
             const jumpTo = (id) => { pendingJump.current = id; setTick(x => x + 1); };
+            const goTo = (tabId, id) => { pendingJump.current = id; goTab(tabId, { scroll: false }); };
             const onSearchGo = (r) => {
                 setPalette(false);
                 if (r.cat) setFoodCat(r.cat);
@@ -2046,6 +2217,7 @@
             else if (tab === "trips") content = <Trips t={t} u={u} lang={lang} goTab={goTab} />;
             else if (tab === "food" && FOOD) content = <Food lang={lang} u={u} cat={foodCat} setCat={setFoodCat} />;
             else if (tab === "housing" && HOUSING) content = <Housing lang={lang} u={u} t={t} jumpTo={jumpTo} />;
+            else if (tab === "transport" && TRANSPORT) content = <Transport t={t} lang={lang} goTo={goTo} />;
             else content = <ComingSoon t={t} u={u} tab={tab} />;
 
             return (
