@@ -3,7 +3,9 @@
    Block types: "list", "steps", "places", "transport", "table", "stats", "tips", "festivals". */
 (function () {
   const L = (en, fr) => ({ en, fr: fr === undefined ? en : fr });
-  const P = (src, en, fr) => ({ src: "img/trips/" + src + ".webp", alt: L(en, fr) });
+  /* natural photo sizes, so photos can be shown whole (never cropped) */
+  const DIM = {"chambery-chateau": [292, 218], "chambery-christmas": [304, 266], "chambery-train": [234, 178], "chambery-truffles": [204, 256], "chamonix-ice-cave": [768, 1024], "chamonix-mer-de-glace": [860, 640], "chamonix-montenvers-train": [1200, 767], "geneva-botanical-deer": [785, 523], "geneva-botanical-flamingos": [785, 523], "geneva-botanical-goats": [1200, 798], "geneva-botanical-greenhouse": [785, 523], "geneva-botanical-pond": [492, 406], "geneva-botanical-tropical": [768, 1024], "geneva-bourg-de-four": [800, 530], "geneva-flower-clock": [1000, 725], "geneva-jet-d-eau": [1200, 800], "geneva-maison-tavel": [511, 600], "geneva-st-pierre": [1200, 800], "lyon-map": [494, 619]};
+  const P = (src, en, fr) => ({ src: "img/trips/" + src + ".webp", w: DIM[src][0], h: DIM[src][1], alt: L(en, fr) });
 
   window.TRIPS_DATA = {
     labels: {

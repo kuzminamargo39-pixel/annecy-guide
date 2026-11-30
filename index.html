@@ -4,8 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Annecy Guide</title>
-    <meta name="description" content="The student guide to Annecy: welcome events, activities, trips, food & shopping and accommodation.">
+    <meta name="description" content="The student guide to Annecy: welcome events, activities, trips, food & shopping, accommodation and transportation.">
     <meta name="theme-color" content="#0E3B43">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E3B43'/%3E%3Cpath d='M4 21 L12 9 L16.5 15.5 L20 11 L28 21 Z' fill='%23fff'/%3E%3Cpath d='M4 25 Q10 22.5 16 25 T28 25' stroke='%237FD1C7' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Annecy Guide — the student guide to Annecy">
+    <meta property="og:description" content="Welcome events, activities, trips, food & shopping, accommodation and transportation for exchange students in Annecy.">
+    <meta property="og:image" content="https://kuzminamargo39-pixel.github.io/annecy-guide/img/hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" as="image" href="img/hero.webp" type="image/webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,11 +23,11 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
     <!-- Content sections kept in their own files so colleagues' content is easy to update -->
-    <script src="data/food.js?v=2026-11-30"></script>
-    <script src="data/housing.js?v=2026-11-30b"></script>
-    <script src="data/activities.js?v=2026-11-30"></script>
-    <script src="data/trips.js?v=2026-11-30"></script>
-    <script src="data/transport.js?v=2026-11-30"></script>
+    <script src="data/food.js?v=2026-12-01"></script>
+    <script src="data/housing.js?v=2026-12-01"></script>
+    <script src="data/activities.js?v=2026-12-01"></script>
+    <script src="data/trips.js?v=2026-12-01"></script>
+    <script src="data/transport.js?v=2026-12-01"></script>
 
     <style>
         /* Palette: the lake (deep teal + glacier turquoise), Alpine snow,
@@ -155,6 +162,7 @@
                 linear-gradient(180deg, rgba(14,59,67,.6) 0%, rgba(14,59,67,.05) 30%, rgba(14,59,67,.15) 55%, rgba(14,59,67,.94) 100%);
         }
         .hero-inner { position: relative; z-index: 2; padding: 0 24px 0; max-width: var(--wrap); margin: 0 auto; width: 100%; }
+        .hero-kicker, .hero-sub p { text-shadow: 0 1px 2px rgba(9,30,34,.45), 0 4px 24px rgba(9,30,34,.45); }
         .hero-kicker {
             font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(24px, 3vw, 40px);
             letter-spacing: 0; margin: 0 0 -0.05em 0.08em; opacity: 0;
@@ -288,6 +296,20 @@
         .flash { animation: flash 1.8s var(--ease); }
         @keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px var(--ochre); } 100% { box-shadow: 0 0 0 0 transparent; } }
         .card { background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-lg); box-shadow: var(--shadow-1); }
+
+        /* ---------- In-page navigation ---------- */
+        .on-page { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -24px 0 52px; }
+        .on-page > span { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin-right: 6px; }
+        .on-page a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; min-height: 38px; border-radius: 999px; background: var(--paper); border: 1px solid var(--stone); color: var(--granite); font-weight: 600; font-size: 14px; text-decoration: none; transition: border-color .2s, background .2s; }
+        .on-page a:hover { border-color: var(--lake-2); color: var(--lake); }
+        .on-page a .n { font-family: var(--serif); font-style: italic; color: var(--geranium); font-size: 15px; }
+        .on-page > span { white-space: nowrap; }
+        @media (max-width: 860px) { .on-page > span { display: none; } .on-page { margin-top: -8px; margin-bottom: 40px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; } .on-page::-webkit-scrollbar { display: none; } .on-page a { white-space: nowrap; } }
+        [id^="sec-"] { scroll-margin-top: 150px; }
+        .to-top { position: fixed; right: 18px; bottom: 18px; z-index: 55; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--lake); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px -8px rgba(14,59,67,.6); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s var(--ease); }
+        .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+        .to-top:hover { background: var(--lake-2); }
+        .to-top svg { width: 22px; height: 22px; }
 
         /* ---------- Welcome events: a sequence, so a timeline ---------- */
         .timeline { position: relative; display: grid; gap: 28px; }
@@ -474,21 +496,16 @@
         .places.compact .place-body { padding: 18px 20px; }
         .places.compact .place-body h4 { font-size: 20px; }
         .places.compact .place-body > p { margin: 0; font-size: 15px; color: var(--slate); }
-        .place-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--mist); }
+        .place-thumb { background: var(--mist); }
 
-        .photo-strip { display: grid; gap: 10px; margin-top: 16px; }
-        .photo-strip img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; background: var(--mist); }
-        .photo-strip.n1 { grid-template-columns: minmax(0, 720px); }
-        .photo-strip.n1 img { aspect-ratio: 16 / 9; }
-        .photo-strip.n2 { grid-template-columns: 1fr 1fr; }
-        .photo-strip.n3 { grid-template-columns: repeat(3, 1fr); }
-        .photo-strip.n4 { grid-template-columns: repeat(3, 1fr); }
-        .photo-strip.small.n1 { grid-template-columns: minmax(0, 320px); }
-        @media (max-width: 640px) { .photo-strip.n3, .photo-strip.n4 { grid-template-columns: 1fr 1fr; } }
-
+        .photo-rows { display: grid; gap: 8px; margin-top: 16px; max-width: 980px; }
+        .photo-row { display: flex; gap: 8px; }
+        .photo-row .zoom { border-radius: 12px; }
+        .photo-rows.small { max-width: 320px; }
+        .zoom.cover img { object-fit: cover; }
         .highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 6px; }
         .highlight { background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-md); overflow: hidden; }
-        .highlight img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+        .highlight .zoom { aspect-ratio: 4 / 3; }
         .highlight h5 { font-family: var(--display); font-size: 18px; margin: 14px 16px 4px; color: var(--granite); }
         .highlight p { margin: 0 16px 16px; font-size: 14.5px; color: var(--slate); }
         @media (max-width: 860px) { .highlights { grid-template-columns: 1fr; } }
@@ -504,11 +521,11 @@
         .fest { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
         .fest li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: start; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-md); padding: 16px 18px; }
         .fest li.has-photo { grid-template-columns: 170px minmax(0, 1fr) 160px; }
-        .fest li img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+        .fest li .zoom { border-radius: 10px; }
         .fest-when { display: inline-block; font-size: 13px; font-weight: 700; color: var(--geranium-ink); background: var(--geranium-soft); border-radius: 999px; padding: 4px 11px; justify-self: start; }
         .fest h4 { margin: 0 0 4px; font-family: var(--display); font-size: 19px; letter-spacing: -0.01em; }
         .fest p { margin: 0; color: var(--slate); font-size: 15px; }
-        @media (max-width: 760px) { .fest li, .fest li.has-photo { grid-template-columns: 1fr; gap: 8px; } .fest li img { max-width: 260px; } }
+        @media (max-width: 760px) { .fest li, .fest li.has-photo { grid-template-columns: 1fr; gap: 8px; } .fest li .zoom { max-width: 260px; } }
 
         .trip-foot { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 44px; padding: 18px 20px; border-radius: var(--r-lg); background: var(--glacier-soft); }
         .trip-foot .btn svg { width: 18px; height: 18px; }
@@ -612,19 +629,26 @@
         .feature-card .hours p { margin-top: 12px; font-size: 14px; }
         .feature-card .pricepill { display: inline-block; margin-left: 8px; font-family: var(--display); font-size: 16px; color: var(--glacier); }
         @media (max-width: 760px) { .feature-card { grid-template-columns: 1fr; padding: 22px; } }
-        .menu-item.has-photo { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 20px; align-items: start; }
-        .mi-photos { position: relative; }
-        .mi-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: var(--mist); box-shadow: var(--shadow-1); }
-        .mi-photos img + img { position: absolute; width: 58%; right: -10px; bottom: -14px; border: 3px solid var(--snow); border-radius: 10px; }
-        .menu-item.has-photo:has(img + img) { padding-bottom: 28px; }
-        @media (max-width: 560px) {
-            .menu-item.has-photo { grid-template-columns: 1fr; gap: 12px; }
-            .mi-photos img { aspect-ratio: 16 / 10; }
-            .mi-photos img + img { width: 42%; right: 10px; bottom: -16px; }
-        }
+        .place-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; align-items: start; margin-bottom: 26px; }
+        .place-card { background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-1); transition: box-shadow .3s var(--ease); scroll-margin-top: 150px; }
+        .place-card:hover { box-shadow: var(--shadow-2); }
+        .pc-photos { display: flex; gap: 3px; background: var(--paper); }
+        .pc-body { padding: 16px 18px 18px; }
+        .pc-body .menu-row h4 { font-size: 20px; }
+        .pc-body p { margin: 6px 0 0; color: var(--slate); font-size: 15px; }
+        .zoom { display: block; width: 100%; padding: 0; border: 0; background: var(--mist); cursor: zoom-in; position: relative; overflow: hidden; }
+        .zoom img { width: 100%; height: 100%; display: block; object-fit: contain; transition: transform .6s var(--ease); }
+        .zoom:hover img { transform: scale(1.025); }
+        .zoom:focus-visible { outline-offset: -4px; }
         .tip-photo { margin: 14px 0 0; max-width: 240px; }
-        .tip-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow-1); }
+        .tip-photo .zoom { border-radius: 12px; box-shadow: var(--shadow-1); }
         .tip-photo figcaption { font-size: 12.5px; color: var(--slate); margin-top: 6px; }
+        .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(9,30,34,.9); display: grid; place-items: center; padding: 64px 16px 24px; animation: fadeBg .2s ease; }
+        .lightbox figure { margin: 0; display: grid; gap: 12px; justify-items: center; max-width: min(1100px, 100%); }
+        .lightbox img { max-width: 100%; max-height: calc(100vh - 150px); width: auto; height: auto; border-radius: 12px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); }
+        .lightbox figcaption { color: #fff; font-family: var(--display); font-weight: 650; font-size: 18px; text-align: center; }
+        .lightbox-close { position: fixed; top: 14px; right: 14px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; color: var(--lake); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+        .lightbox-close:focus-visible { outline: 3px solid var(--glacier); outline-offset: 3px; }
         .cat-intro { color: var(--slate); font-size: 17px; margin: -8px 0 26px; max-width: 60ch; }
         .empty { padding: 48px; border: 1.5px dashed var(--stone); border-radius: var(--r-lg); text-align: center; color: var(--slate); }
         .empty p { margin: 0 0 16px; }
@@ -926,6 +950,8 @@
         data.fr = {
             ...data.en,
             viewOffer: "Site Web",
+            heroTitle: "Découvrez Annecy",
+            heroSub: "Le guide étudiant ultime de la Venise des Alpes. Explorez la ville et ses alentours.",
             placeholder: "Les informations détaillées pour cette section seront bientôt ajoutées.",
             nav: [
                 { id: 'orientation', icon: '🎉', label: 'Événements d’accueil' },
@@ -1030,9 +1056,9 @@
                 listingsLede: "Rooms and flats from private landlords and other students.",
                 mapTitle: "Map of the residences", mapLede: "Every residence on this page, and the university campus in Annecy-le-Vieux. The type filter above also applies to the map.",
                 mapLoading: "Loading the map…", mapFailed: "The map could not be loaded. Check your connection and reload the page.",
-                mapHint: "Pinch or use + / − to zoom", showCard: "Show details", showOnMap: "Show on map", campus: "University campus", mapLabel: "Map of student residences in Annecy",
+                mapHint: "Pinch or use + / − to zoom", residences: "Residences", showCard: "Show details", showOnMap: "Show on map", campus: "University campus", mapLabel: "Map of student residences in Annecy",
                 comingSoon: "Coming soon", footer: "A student guide to Annecy, made by exchange students.",
-                skip: "Skip to content", sections: "Sections", footerLang: "English · Français"
+                skip: "Skip to content", sections: "Sections", footerLang: "English · Français", closeBtn: "Close", language: "Language", backTop: "Back to top", onThisPage: "On this page"
             },
             fr: {
                 search: "Rechercher", searchPh: "Lieux, résidences, plages…", noResults: "Aucun résultat. Essayez un nom de lieu, comme « Bounty » ou « Jean Monnet ».",
@@ -1050,9 +1076,9 @@
                 listingsLede: "Chambres et appartements de propriétaires privés et d'autres étudiants.",
                 mapTitle: "Carte des résidences", mapLede: "Toutes les résidences de cette page, et le campus universitaire d'Annecy-le-Vieux. Le filtre par type ci-dessus s'applique aussi à la carte.",
                 mapLoading: "Chargement de la carte…", mapFailed: "La carte n'a pas pu être chargée. Vérifiez votre connexion et rechargez la page.",
-                mapHint: "Pincez ou utilisez + / − pour zoomer", showCard: "Voir la fiche", showOnMap: "Voir sur la carte", campus: "Campus universitaire", mapLabel: "Carte des résidences étudiantes à Annecy",
+                mapHint: "Pincez ou utilisez + / − pour zoomer", residences: "Résidences", showCard: "Voir la fiche", showOnMap: "Voir sur la carte", campus: "Campus universitaire", mapLabel: "Carte des résidences étudiantes à Annecy",
                 comingSoon: "Bientôt disponible", footer: "Un guide d'Annecy pour les étudiants, fait par des étudiants en échange.",
-                skip: "Aller au contenu", sections: "Rubriques", footerLang: "English · Français"
+                skip: "Aller au contenu", sections: "Rubriques", footerLang: "English · Français", closeBtn: "Fermer", language: "Langue", backTop: "Retour en haut", onThisPage: "Sur cette page"
             }
         };
 
@@ -1275,9 +1301,9 @@
         }
 
         const DIFF_COLORS = ["#3FA36B", "#F2B33D", "#E2475B"];
-        function Gallery({ title, items, hiking, t, feature }) {
+        function Gallery({ title, items, hiking, t, feature, id }) {
             return (
-                <section className="block">
+                <section className="block" id={id}>
                     <SectionTitle>{title}</SectionTitle>
                     {hiking && <div className="tip"><span aria-hidden="true">📱</span>{t.activities.hikingDesc}</div>}
                     <div className={"gallery" + (feature ? " feature" : "")}>
@@ -1297,7 +1323,7 @@
         function SkiResorts({ lang, goTab }) {
             const S = ACT.ski, Lb = S.labels;
             return (
-                <section className="block">
+                <section className="block" id="sec-ski">
                     <SectionTitle>{pick(S.title, lang)}</SectionTitle>
                     <p className="sub-lede">{pick(S.lede, lang)}</p>
                     <div className="ski-grid">
@@ -1333,17 +1359,25 @@
                     <PanelHead t={t} tab="activities" title={t.nav.find(n => n.id === "activities").label}>
                         <p className="panel-lede">{u.activitiesLede}</p>
                     </PanelHead>
-                    <section className="block">
+                    <OnPage u={u} items={[
+                        { id: "sec-water", label: splitEmoji(A.waterTitle)[1] },
+                        { id: "sec-beaches", label: splitEmoji(A.beachesTitle)[1] },
+                        { id: "sec-hiking", label: splitEmoji(A.hikingTitle)[1] },
+                        { id: "sec-other", label: A.otherTitle.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, "") },
+                        { id: "sec-castles", label: splitEmoji(A.monumentsTitle)[1] },
+                        ...(ACT ? [{ id: "sec-ski", label: splitEmoji(pick(ACT.ski.title, lang))[1] }] : [])
+                    ]} />
+                    <section className="block" id="sec-water">
                         <SectionTitle>{A.waterTitle}</SectionTitle>
                         {A.waterItems.map((item, i) => <Rental key={i} item={item} t={t} />)}
                     </section>
-                    <Gallery title={A.beachesTitle} items={A.beaches} t={t} feature />
-                    <Gallery title={A.hikingTitle} items={A.hiking} hiking t={t} />
-                    <section className="block">
+                    <Gallery id="sec-beaches" title={A.beachesTitle} items={A.beaches} t={t} feature />
+                    <Gallery id="sec-hiking" title={A.hikingTitle} items={A.hiking} hiking t={t} />
+                    <section className="block" id="sec-other">
                         <SectionTitle>{A.otherTitle}</SectionTitle>
                         {A.otherItems.map((item, i) => <Rental key={i} item={item} t={t} />)}
                     </section>
-                    <Gallery title={A.monumentsTitle} items={A.monuments} t={t} feature />
+                    <Gallery id="sec-castles" title={A.monumentsTitle} items={A.monuments} t={t} feature />
                     {ACT && <SkiResorts lang={lang} goTab={goTab} />}
                 </div>
             );
@@ -1361,15 +1395,40 @@
         const ModeIcon = ({ mode }) => (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{MODE_PATHS[mode] || MODE_PATHS.bus}</svg>
         );
-        const Photos = ({ photos, lang, className = "" }) => photos?.length ? (
-            <div className={"photo-strip n" + Math.min(photos.length, 4) + " " + className}>
-                {photos.map((ph, i) => <img key={i} src={ph.src} alt={pick(ph.alt, lang)} loading="lazy" decoding="async" />)}
-            </div>
-        ) : null;
+        /* Photos in rows of equal height, each shown whole; at most 3 per row */
+        const Photos = ({ photos, lang, className = "" }) => {
+            if (!photos?.length) return null;
+            const rows = [];
+            for (let i = 0; i < photos.length; i += 3) rows.push(photos.slice(i, i + 3));
+            return (
+                <div className={"photo-rows " + className}>
+                    {rows.map((row, r) => (
+                        <div className="photo-row" key={r}>
+                            {row.map((ph, i) => (
+                                <Zoomable key={i} ph={ph} lang={lang} alt={pick(ph.alt, lang)} caption={pick(ph.alt, lang)}
+                                          style={{ flex: (ph.w / ph.h) + " 1 0%", aspectRatio: ph.w + " / " + ph.h }} />
+                            ))}
+                        </div>
+                    ))}
+                </div>
+            );
+        };
         const scrollToId = (id, offset = 140) => {
             const el = document.getElementById(id);
             if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
         };
+
+        /* Chips that jump to the sections of a long tab */
+        const OnPage = ({ u, items }) => (
+            <nav className="on-page" aria-label={u.onThisPage}>
+                <span>{u.onThisPage}</span>
+                {items.map((it, i) => (
+                    <a key={it.id} href={"#" + it.id} onClick={(e) => { e.preventDefault(); scrollToId(it.id, 140); }}>
+                        <span className="n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{it.label}
+                    </a>
+                ))}
+            </nav>
+        );
 
         function TripBlock({ b, lang, tripId }) {
             const Lb = TRIPS.labels;
@@ -1438,7 +1497,7 @@
                     <div className={b.compact ? "places compact" : "places"}>
                         {b.items.map(p => (
                             <article className="place" key={p.id} id={"trip-" + tripId + "-" + p.id}>
-                                {b.compact && p.photos && <img className="place-thumb" src={p.photos[0].src} alt={pick(p.photos[0].alt, lang)} loading="lazy" decoding="async" />}
+                                {b.compact && p.photos && <Zoomable className="place-thumb" ph={p.photos[0]} lang={lang} alt={pick(p.photos[0].alt, lang)} caption={pick(p.name, lang)} style={{ aspectRatio: p.photos[0].w + " / " + p.photos[0].h }} />}
                                 <div className="place-body">
                                     <h4>{pick(p.name, lang)}</h4>
                                     <p>{pick(p.text, lang)}</p>
@@ -1449,7 +1508,7 @@
                                         <div className="highlights">
                                             {p.highlights.map((h, i) => (
                                                 <div className="highlight" key={i}>
-                                                    {h.photo && <img src={h.photo.src} alt={pick(h.photo.alt, lang)} loading="lazy" decoding="async" />}
+                                                    {h.photo && <Zoomable className="cover" ph={h.photo} lang={lang} alt={pick(h.photo.alt, lang)} caption={pick(h.name, lang)} />}
                                                     <h5>{pick(h.name, lang)}</h5>
                                                     <p>{pick(h.text, lang)}</p>
                                                 </div>
@@ -1493,7 +1552,7 @@
                                     <h4>{pick(f.name, lang)}</h4>
                                     <p>{pick(f.text, lang)}</p>
                                 </div>
-                                {f.photo && <img src={f.photo.src} alt={pick(f.photo.alt, lang)} loading="lazy" decoding="async" />}
+                                {f.photo && <Zoomable ph={f.photo} lang={lang} alt={pick(f.photo.alt, lang)} caption={pick(f.name, lang)} style={{ aspectRatio: f.photo.w + " / " + f.photo.h }} />}
                             </li>
                         ))}
                     </ol>
@@ -1673,24 +1732,87 @@
         }
 
         /* ---------- Food & Shopping ---------- */
-        function MenuItem({ item, lang }) {
-            const name = pick(item.name, lang);
-            const text = (
-                <>
-                    <div className="menu-row"><h4>{name}</h4><span className="dots" aria-hidden="true" /><span className="price">{item.price}</span></div>
-                    <p>{pick(item.desc, lang)}</p>
-                </>
-            );
-            if (!item.photos?.length) return <li className="menu-item" id={"food-" + slug(pick(item.name, "en"))}>{text}</li>;
+        /* Photo viewer shared by Food and Trips: any component can open it */
+        const openLightbox = (detail) => window.dispatchEvent(new CustomEvent("ag-lightbox", { detail }));
+        function Lightbox({ u }) {
+            const [item, setItem] = useState(null);
+            const closeRef = useRef(null);
+            const lastFocus = useRef(null);
+            const close = () => { setItem(null); lastFocus.current?.focus?.(); };
+            useEffect(() => {
+                const onOpen = (e) => { lastFocus.current = document.activeElement; setItem(e.detail); };
+                window.addEventListener("ag-lightbox", onOpen);
+                return () => window.removeEventListener("ag-lightbox", onOpen);
+            }, []);
+            useEffect(() => {
+                if (!item) return;
+                closeRef.current?.focus();
+                const prev = document.body.style.overflow;
+                document.body.style.overflow = "hidden";
+                const onKey = (e) => {
+                    if (e.key === "Escape") { e.stopPropagation(); close(); }
+                    if (e.key === "Tab") { e.preventDefault(); closeRef.current?.focus(); }
+                };
+                window.addEventListener("keydown", onKey);
+                return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+            }, [item]);
+            if (!item) return null;
             return (
-                <li className="menu-item has-photo" id={"food-" + slug(pick(item.name, "en"))}>
-                    <div className="mi-photos">
-                        {item.photos.map((ph, i) => <img key={i} src={ph.src} alt={pick(ph.alt, lang) + " — " + name} loading="lazy" decoding="async" width="148" height="111" />)}
-                    </div>
-                    <div>{text}</div>
+                <div className="lightbox" role="dialog" aria-modal="true" aria-label={item.caption || item.alt} onMouseDown={(e) => { if (e.target === e.currentTarget || e.target.tagName === "FIGURE") close(); }}>
+                    <figure>
+                        <img src={item.src} alt={item.alt} />
+                        {item.caption && <figcaption>{item.caption}</figcaption>}
+                    </figure>
+                    <button ref={closeRef} type="button" className="lightbox-close" onClick={close} aria-label={u.closeBtn}>
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                </div>
+            );
+        }
+        /* A clickable photo that opens in the viewer; shown whole, never cropped */
+        const Zoomable = ({ ph, alt, caption, className = "", style, lang }) => (
+            <button type="button" className={"zoom " + className} style={style}
+                    onClick={() => openLightbox({ src: ph.src, alt, caption })}
+                    aria-label={(lang === "fr" ? "Agrandir la photo : " : "Enlarge photo: ") + alt}>
+                <img src={ph.src} alt="" loading="lazy" decoding="async" width={ph.w} height={ph.h} />
+            </button>
+        );
+
+        function MenuItem({ item, lang }) {
+            return (
+                <li className="menu-item" id={"food-" + slug(pick(item.name, "en"))}>
+                    <div className="menu-row"><h4>{pick(item.name, lang)}</h4><span className="dots" aria-hidden="true" /><span className="price">{item.price}</span></div>
+                    <p>{pick(item.desc, lang)}</p>
                 </li>
             );
         }
+        /* Places with photos: the photo at its natural shape, the name and price right under it */
+        function PlaceCard({ item, lang }) {
+            const name = pick(item.name, lang);
+            return (
+                <article className="place-card" id={"food-" + slug(pick(item.name, "en"))}>
+                    <div className="pc-photos">
+                        {item.photos.map((ph, i) => (
+                            <Zoomable key={i} ph={ph} lang={lang} alt={pick(ph.alt, lang)} caption={name}
+                                      style={{ flex: (ph.w / ph.h) + " 1 0%", aspectRatio: ph.w + " / " + ph.h }} />
+                        ))}
+                    </div>
+                    <div className="pc-body">
+                        <div className="menu-row"><h4>{name}</h4><span className="dots" aria-hidden="true" /><span className="price">{item.price}</span></div>
+                        <p>{pick(item.desc, lang)}</p>
+                    </div>
+                </article>
+            );
+        }
+        const FoodList = ({ items, lang, cols }) => {
+            const withPhoto = items.filter(i => i.photos?.length), plain = items.filter(i => !i.photos?.length);
+            return (
+                <>
+                    {withPhoto.length > 0 && <div className="place-cards">{withPhoto.map((it, i) => <PlaceCard key={i} item={it} lang={lang} />)}</div>}
+                    {plain.length > 0 && <ul className={"menu" + (cols ? " cols" : "")}>{plain.map((it, i) => <MenuItem key={i} item={it} lang={lang} />)}</ul>}
+                </>
+            );
+        };
 
         function Food({ lang, u, cat, setCat }) {
             const [tiers, setTiers] = useState([]);
@@ -1713,9 +1835,9 @@
                             <h3>{pick(tier.title, lang)}</h3>
                             <p>{pick(tier.range, lang)}</p>
                             {tier.tip && <div className="tier-tip"><span aria-hidden="true">💡</span>{pick(tier.tip.label, lang)}: {tier.tip.text}</div>}
-                            {tier.tip?.photo && <figure className="tip-photo"><img src={tier.tip.photo.src} alt={pick(tier.tip.photo.alt, lang) + " — " + tier.tip.text} loading="lazy" decoding="async" /><figcaption>{tier.tip.text}</figcaption></figure>}
+                            {tier.tip?.photo && <figure className="tip-photo"><Zoomable ph={tier.tip.photo} lang={lang} alt={pick(tier.tip.photo.alt, lang)} caption={tier.tip.text} style={{ aspectRatio: tier.tip.photo.w + " / " + tier.tip.photo.h }} /><figcaption>{tier.tip.text}</figcaption></figure>}
                         </div>
-                        <ul className="menu">{tier.items.map((it, i) => <MenuItem key={i} item={it} lang={lang} />)}</ul>
+                        <div className="tier-main"><FoodList items={tier.items} lang={lang} /></div>
                     </section>
                 )) : null;
             } else {
@@ -1724,7 +1846,7 @@
                 body = (regular.length || featured.length) ? (
                     <>
                         {category.intro && <p className="cat-intro">{pick(category.intro, lang)}</p>}
-                        <ul className="menu cols">{regular.map((it, i) => <MenuItem key={i} item={it} lang={lang} />)}</ul>
+                        <FoodList items={regular} lang={lang} cols />
                         {featured.map((it, i) => (
                             <div className="feature-card" key={i} id={"food-" + slug(pick(it.name, "en"))}>
                                 <div>
@@ -1987,6 +2109,12 @@
                     <PanelHead t={t} tab="housing" title={u.housingTitle}>
                         <p className="panel-lede">{u.housingLede}</p>
                     </PanelHead>
+                    <OnPage u={u} items={[
+                        { id: "sec-map", label: u.mapTitle },
+                        { id: "sec-residences", label: u.residences },
+                        { id: "sec-listings", label: pick(H.listings.title, lang) },
+                        { id: "sec-budget", label: pick(H.budget.title, lang) }
+                    ]} />
 
                     <div className="h-toolbar">
                         <div className="chips">
@@ -2011,7 +2139,7 @@
                         </div>
                     </div>
 
-                    <section className="map-block" ref={mapBlock} aria-labelledby="map-title">
+                    <section className="map-block" id="sec-map" ref={mapBlock} aria-labelledby="map-title">
                         <h2 className="sr-only" id="map-title">{u.mapTitle}</h2>
                         <p className="sub-lede" style={{ margin: "0 0 16px" }}>{u.mapLede}</p>
                         <HousingMap ref={mapApi} lang={lang} u={u} visibleIds={visibleIds} onShowCard={showCard} />
@@ -2021,7 +2149,7 @@
                         </div>
                     </section>
 
-                    <div className="state-legend">
+                    <div className="state-legend" id="sec-residences">
                         {["y", "n", "s", "p", "q"].map(s => <span key={s}><StateIcon s={s} label={u.states[s]} />{u.states[s]}</span>)}
                     </div>
 
@@ -2075,7 +2203,7 @@
                         </div>
                     )}
 
-                    <section className="block">
+                    <section className="block" id="sec-listings">
                         <SectionTitle>{pick(H.listings.title, lang)}</SectionTitle>
                         <div className="listings">
                             <div className="listing-hero">
@@ -2097,7 +2225,7 @@
                         </div>
                     </section>
 
-                    <section className="block" style={{ marginBottom: 0 }}>
+                    <section className="block" id="sec-budget" style={{ marginBottom: 0 }}>
                         <SectionTitle>{pick(H.budget.title, lang)}</SectionTitle>
                         <div className="budget">
                             {H.budget.items.map(b => (
@@ -2130,6 +2258,9 @@
            App
            ===================================================================== */
         const TAB_IDS = data.en.nav.map(n => n.id);
+        // we place the page ourselves when tabs change (also on Back/Forward)
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
         const readHash = () => { const h = location.hash.replace("#", ""); return TAB_IDS.includes(h) ? h : "orientation"; };
 
         function App() {
@@ -2138,21 +2269,24 @@
             const [foodCat, setFoodCat] = useState(FOOD ? FOOD.categories[0].id : null);
             const [palette, setPalette] = useState(false);
             const [solid, setSolid] = useState(false);
+            const [showTop, setShowTop] = useState(false);
             const pendingJump = useRef(null);
             const [, setTick] = useState(0);
             const navRef = useRef(null);
             const navShellRef = useRef(null);
+            const contentTopRef = useRef(null);
+            const scrollReq = useRef(false);
             const indRef = useRef(null);
             const t = data[lang], u = ui[lang];
 
             useEffect(() => { document.documentElement.lang = lang; try { localStorage.setItem("ag-lang", lang); } catch (e) {} }, [lang]);
             useEffect(() => {
-                const onHash = () => setTab(readHash());
+                const onHash = () => { scrollReq.current = true; setTab(readHash()); };
                 window.addEventListener("hashchange", onHash);
                 return () => window.removeEventListener("hashchange", onHash);
             }, []);
             useEffect(() => {
-                const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.55);
+                const onScroll = () => { setSolid(window.scrollY > window.innerHeight * 0.55); setShowTop(window.scrollY > window.innerHeight * 2); };
                 onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
                 return () => window.removeEventListener("scroll", onScroll);
             }, []);
@@ -2195,13 +2329,29 @@
                 });
             });
 
+            // A new tab always opens at its beginning (just under the sticky navigation).
+            // The anchor is a static element, so its position does not move when the nav is stuck.
+            const scrollToContent = () => {
+                const a = contentTopRef.current;
+                if (!a) return;
+                const top = Math.max(0, a.getBoundingClientRect().top + window.scrollY - 118);
+                const dist = Math.abs(window.scrollY - top);
+                if (dist < 4) return;
+                window.scrollTo({ top, behavior: dist > window.innerHeight * 1.2 ? "instant" : "smooth" });
+            };
+            useLayoutEffect(() => {
+                if (!scrollReq.current) return;
+                scrollReq.current = false;
+                scrollToContent();
+            }, [tab]);
+            useEffect(() => { document.title = (tab === "orientation" ? "" : t.nav.find(n => n.id === tab).label + " · ") + "Annecy Guide"; }, [tab, lang]);
+
             const goTab = (id, { scroll = true } = {}) => {
+                scrollReq.current = scroll;
+                if (id === tab && scroll) scrollToContent();
                 setTab(id);
-                history.replaceState(null, "", "#" + id);
-                if (scroll && navShellRef.current) {
-                    const top = navShellRef.current.offsetTop - 70;
-                    if (window.scrollY > top + 10 || window.scrollY < top - 400) window.scrollTo({ top, behavior: "smooth" });
-                }
+                // each tab is its own history entry, so the browser Back button returns to the previous tab
+                if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
             };
             const jumpTo = (id) => { pendingJump.current = id; setTick(x => x + 1); };
             const goTo = (tabId, id) => { pendingJump.current = id; goTab(tabId, { scroll: false }); };
@@ -2217,7 +2367,7 @@
                 let n = null;
                 if (e.key === "ArrowRight") n = (i + 1) % TAB_IDS.length;
                 if (e.key === "ArrowLeft") n = (i - 1 + TAB_IDS.length) % TAB_IDS.length;
-                if (n !== null) { e.preventDefault(); goTab(TAB_IDS[n], { scroll: false }); navRef.current.querySelectorAll("button")[n].focus(); }
+                if (n !== null) { e.preventDefault(); goTab(TAB_IDS[n]); navRef.current.querySelectorAll("button")[n].focus(); }
             };
 
             const word = t.heroTitle.split(" ");
@@ -2239,9 +2389,9 @@
                         <a className="brand" href="#orientation" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Mark />{t.brand}</a>
                         <div className="top-actions">
                             <button className="search-btn" onClick={() => setPalette(true)} aria-label={u.search}>
-                                <SearchIco /><span className="grow">{u.search}</span><span className="kbd">⌘K</span>
+                                <SearchIco /><span className="grow">{u.search}</span><span className="kbd" aria-hidden="true">{IS_MAC ? "⌘K" : "Ctrl K"}</span>
                             </button>
-                            <div className="lang" role="group" aria-label="Language">
+                            <div className="lang" role="group" aria-label={u.language}>
                                 <button aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
                                 <button aria-pressed={lang === "fr"} onClick={() => setLang("fr")}>FR</button>
                             </div>
@@ -2249,7 +2399,7 @@
                     </header>
 
                     <section className="hero">
-                        <img className="hero-photo" src="bg.jpg" alt="" />
+                        <picture><source srcSet="img/hero.webp" type="image/webp" /><img className="hero-photo" src="bg.jpg" alt="" fetchpriority="high" /></picture>
                         <div className="hero-inner">
                             {kicker && <p className="hero-kicker">{kicker}</p>}
                             <h1 className="hero-word" aria-label={t.heroTitle}>
@@ -2264,11 +2414,11 @@
                     </section>
 
                     <div className="navshell" ref={navShellRef}>
-                        <nav className="nav" role="tablist" aria-label="Sections" ref={navRef} onKeyDown={onNavKey}>
+                        <nav className="nav" role="tablist" aria-label={u.sections} ref={navRef} onKeyDown={onNavKey}>
                             <span className="nav-indicator" ref={indRef} aria-hidden="true" />
                             {t.nav.map(n => (
                                 <button key={n.id} role="tab" className="nav-btn" aria-selected={tab === n.id} tabIndex={tab === n.id ? 0 : -1}
-                                        aria-controls="panel" onClick={() => goTab(n.id, { scroll: false })}>
+                                        aria-controls="panel" onClick={() => goTab(n.id)}>
                                     <span className="ico" aria-hidden="true"><Icon id={n.id} /></span>{n.label}
                                     {!READY[n.id] && <span className="soon" title={u.comingSoon} />}
                                 </button>
@@ -2276,6 +2426,7 @@
                         </nav>
                     </div>
 
+                    <div ref={contentTopRef} aria-hidden="true" />
                     <main id="panel" role="tabpanel" tabIndex={-1} aria-label={t.nav.find(n => n.id === tab).label} key={tab + lang} style={{ outline: "none" }}>{content}</main>
 
                     <footer>
@@ -2298,6 +2449,10 @@
                         </div>
                     </footer>
 
+                    <button type="button" className={"to-top" + (showTop ? " show" : "")} onClick={scrollToContent} aria-label={u.backTop} tabIndex={showTop ? 0 : -1}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+                    </button>
+                    <Lightbox u={u} />
                     {palette && <Palette lang={lang} onClose={() => setPalette(false)} onGo={onSearchGo} />}
                 </>
             );
