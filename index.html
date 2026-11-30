@@ -18,6 +18,7 @@
     <!-- Content sections kept in their own files so colleagues' content is easy to update -->
     <script src="data/food.js?v=2026-11-30"></script>
     <script src="data/housing.js?v=2026-11-30"></script>
+    <script src="data/activities.js?v=2026-11-30"></script>
 
     <style>
         /* Palette: the lake (deep teal + glacier turquoise), Alpine snow,
@@ -347,6 +348,28 @@
         .diff { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: #fff; color: var(--granite); display: flex; align-items: center; gap: 6px; }
         .diff i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
         @media (max-width: 860px) { .gallery, .gallery.feature { grid-template-columns: 1fr; } .photo-card { min-height: 260px; } }
+
+        /* ---------- Ski resorts ---------- */
+        .ski-grid { display: grid; gap: 18px; }
+        .ski { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-1); scroll-margin-top: 150px; }
+        .ski-photo { position: relative; min-height: 260px; background: var(--lake); }
+        .ski-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .ski-body { padding: 26px 28px; display: grid; gap: 18px; align-content: start; }
+        .ski-body h3 { font-family: var(--display); font-size: 30px; letter-spacing: -0.02em; line-height: 1.05; margin: 0; color: var(--lake); }
+        .ski-passes { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+        .pass { background: var(--glacier-soft); border-radius: var(--r-md); padding: 10px 16px; min-width: 120px; }
+        .pass small { display: block; font-size: 12.5px; font-weight: 700; color: var(--lake-2); }
+        .pass strong { font-family: var(--display); font-size: 26px; letter-spacing: -0.02em; color: var(--lake); font-variant-numeric: tabular-nums; }
+        .pass-note { flex: 1 1 220px; align-self: center; font-size: 13.5px; color: var(--slate); margin: 0; }
+        .ski-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--mist); border-radius: var(--r-md); overflow: hidden; margin: 0; }
+        .ski-facts div { background: var(--snow); padding: 12px 14px; }
+        .ski-facts div.wide { grid-column: 1 / -1; }
+        .ski-facts dt { font-size: 12.5px; color: var(--slate); font-weight: 700; }
+        .ski-facts dd { margin: 3px 0 0; font-size: 14.5px; }
+        .linkish { all: unset; cursor: pointer; color: var(--lake-2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+        .linkish:hover { color: var(--lake); }
+        .linkish:focus-visible { outline: 3px solid var(--lake-3); outline-offset: 2px; border-radius: 4px; }
+        @media (max-width: 860px) { .ski { grid-template-columns: 1fr; } .ski-photo { min-height: 220px; } .ski-facts { grid-template-columns: 1fr; } .ski-body { padding: 22px; } }
 
         /* ---------- Trips ---------- */
         .trips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -681,7 +704,7 @@
                     otherTitle: "🚲 Biking & 🪂 Paragliding",
                     otherItems: [
                         { name: "Véloc' Location de vélo", category: "Bike Rental", location: "7 Rue Président Favre, 74000 Annecy", link: "https://www.xn--location-vlo-annecy-kzb.fr/", desc: "Electric bike is highly recommended if you want to go around the lake 'easier'.", prices: ["Classic Bike (0-2h): 14€", "Electric Bike (0-2h): 26€"], badge: "Must Do", img: "a12.jpg" },
-                        { name: "Paragliding (GetYourGuide)", category: "Extreme Sports", location: "Check GetYourGuide website for meeting points", link: "https://www.getyourguide.com/sv-se/montmin-l214842/annecy-upptack-flygning-med-skarmflygning-over-sjon-t1163381/", desc: "Search for Paragliding on GetYourGuide. Most offer the same experience, but check distance from town.", prices: ["Prices vary by provider"], img: "a13.jpg" }
+                        { name: "Paragliding (GetYourGuide)", category: "Extreme Sports", location: "Check GetYourGuide website for meeting points", link: "https://www.getyourguide.com/sv-se/montmin-l214842/annecy-upptack-flygning-med-skarmflygning-over-sjon-t1163381/", desc: "Search for Paragliding on GetYourGuide. Most offer the same experience, but check distance from town. The linked offer is the cheapest one, not too far from town, and the team is really nice!", prices: ["Prices vary by provider"], img: "a13.jpg" }
                     ],
                     monumentsTitle: "🏰 Castles & Monuments",
                     monuments: [
@@ -772,7 +795,7 @@
                 otherTitle: "🚲 Vélo & 🪂 Parapente",
                 otherItems: [
                     { name: "Véloc' Location de vélo", category: "Location de vélo", location: "7 Rue Président Favre", link: "https://www.xn--location-vlo-annecy-kzb.fr/", desc: "Le vélo électrique est fortement recommandé si vous voulez faire le tour du lac plus facilement.", prices: ["Classique (0-2h): 14€", "Électrique (0-2h): 26€"], badge: "À faire", img: "a12.jpg" },
-                    { name: "Parapente (GetYourGuide)", category: "Sports extrêmes", location: "Vérifiez le site GetYourGuide pour les points de rendez-vous", link: "https://www.getyourguide.com/sv-se/montmin-l214842/annecy-upptack-flygning-med-skarmflygning-over-sjon-t1163381/", desc: "Recherchez Parapente sur GetYourGuide. La plupart offrent la même expérience, mais vérifiez la distance depuis la ville.", prices: ["Prix variables selon le prestataire"], img: "a13.jpg" }
+                    { name: "Parapente (GetYourGuide)", category: "Sports extrêmes", location: "Vérifiez le site GetYourGuide pour les points de rendez-vous", link: "https://www.getyourguide.com/sv-se/montmin-l214842/annecy-upptack-flygning-med-skarmflygning-over-sjon-t1163381/", desc: "Recherchez Parapente sur GetYourGuide. La plupart offrent la même expérience, mais vérifiez la distance depuis la ville. L'offre en lien est la moins chère, pas très loin de la ville, et l'équipe est vraiment sympa !", prices: ["Prix variables selon le prestataire"], img: "a13.jpg" }
                 ],
                 monumentsTitle: "🏰 Châteaux & Monuments",
                 monuments: [
@@ -919,6 +942,7 @@
             const A = t.activities;
             [...A.waterItems, ...A.otherItems].forEach(i => out.push({ tab: "activities", id: "act-" + slug(i.name), title: i.name, sub: i.category, img: i.img }));
             [...A.beaches, ...A.hiking, ...A.monuments].forEach(i => out.push({ tab: "activities", id: "act-" + slug(i.name), title: i.name, sub: i.desc, img: i.img }));
+            if (ACT) ACT.ski.items.forEach(i => out.push({ tab: "activities", id: "act-" + i.id, title: i.name, sub: pick(ACT.ski.title, lang).replace(/^\S+\s/, "") + " · " + pick(i.distance, lang) }));
             t.trips.items.forEach(i => out.push({ tab: "trips", id: "trip-" + i.id, title: i.name, sub: i.desc }));
             if (FOOD) FOOD.categories.forEach(c => {
                 const items = c.tiers ? c.tiers.flatMap(x => x.items) : c.items;
@@ -1062,7 +1086,40 @@
             );
         }
 
-        function Activities({ t, u }) {
+        const ACT = window.ACTIVITIES_DATA || null;
+        function SkiResorts({ lang, goTab }) {
+            const S = ACT.ski, Lb = S.labels;
+            return (
+                <section className="block">
+                    <SectionTitle>{pick(S.title, lang)}</SectionTitle>
+                    <p className="sub-lede">{pick(S.lede, lang)}</p>
+                    <div className="ski-grid">
+                        {S.items.map(r => (
+                            <article className="ski" key={r.id} id={"act-" + r.id}>
+                                <div className="ski-photo"><img src={r.img} alt={pick(r.alt, lang)} loading="lazy" decoding="async" /></div>
+                                <div className="ski-body">
+                                    <h3>{r.name}</h3>
+                                    <div className="ski-passes" aria-label={pick(Lb.passes, lang)}>
+                                        <div className="pass"><small>{pick(Lb.passes, lang)} · {pick(Lb.day, lang)}</small><strong>{r.dayPrice}</strong></div>
+                                        <div className="pass"><small>{pick(Lb.passes, lang)} · {pick(Lb.sixDays, lang)}</small><strong>{r.sixDayPrice}</strong></div>
+                                        {r.passNote && <p className="pass-note">{pick(r.passNote, lang)}</p>}
+                                    </div>
+                                    <dl className="ski-facts">
+                                        <div><dt>{pick(Lb.distance, lang)}</dt><dd>{pick(r.distance, lang)}</dd></div>
+                                        <div><dt>{pick(Lb.car, lang)}</dt><dd>{pick(r.car, lang)}</dd></div>
+                                        <div className={r.season ? "" : "wide"}><dt>{pick(Lb.bus, lang)}</dt><dd>{pick(r.bus, lang)}</dd></div>
+                                        {r.season && <div><dt>{pick(Lb.season, lang)}</dt><dd>{pick(r.season, lang)}</dd></div>}
+                                    </dl>
+                                    <div><button type="button" className="linkish" onClick={() => goTab("transport")}>{pick(Lb.busMore, lang)} →</button></div>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+            );
+        }
+
+        function Activities({ t, u, lang, goTab }) {
             const A = t.activities;
             return (
                 <div className="wrap panel">
@@ -1080,6 +1137,7 @@
                         {A.otherItems.map((item, i) => <Rental key={i} item={item} t={t} />)}
                     </section>
                     <Gallery title={A.monumentsTitle} items={A.monuments} t={t} feature />
+                    {ACT && <SkiResorts lang={lang} goTab={goTab} />}
                 </div>
             );
         }
@@ -1646,7 +1704,7 @@
 
             let content;
             if (tab === "orientation") content = <Orientation t={t} u={u} />;
-            else if (tab === "activities") content = <Activities t={t} u={u} />;
+            else if (tab === "activities") content = <Activities t={t} u={u} lang={lang} goTab={goTab} />;
             else if (tab === "trips") content = <Trips t={t} u={u} />;
             else if (tab === "food" && FOOD) content = <Food lang={lang} u={u} cat={foodCat} setCat={setFoodCat} />;
             else if (tab === "housing" && HOUSING) content = <Housing lang={lang} u={u} t={t} jumpTo={jumpTo} />;
