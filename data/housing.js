@@ -296,6 +296,32 @@
           text: L("Depending on your accommodation, remember to budget for electricity, water, gas, and/or internet, as these may not be included in the rent.",
                   "Selon votre logement, prévoyez un budget pour l'électricité, l'eau, le gaz et/ou internet, qui ne sont pas toujours inclus dans le loyer.") }
       ]
+    },
+
+    /* Map of the residences. Addresses come from the document or from the residences'
+       official pages linked in the document; coordinates were looked up from those
+       addresses in OpenStreetMap. One marker per card. */
+    map: {
+      campus: {
+        name: L("Université Savoie Mont Blanc — Annecy campus", "Université Savoie Mont Blanc — campus d'Annecy"),
+        address: "9 rue de l'Arc-en-Ciel, 74940 Annecy-le-Vieux",
+        lat: 45.91933, lng: 6.15467
+      },
+      points: {
+        "crous":          { lat: 45.91887, lng: 6.15892, address: "2 & 12 chemin de Bellevue, 74940 Annecy-le-Vieux" },
+        "chevron":        { lat: 45.92218, lng: 6.13440, address: "3 rue des Martyrs de la Déportation, 74940 Annecy-le-Vieux" },
+        "pre-saint-jean": { lat: 45.91909, lng: 6.15307, address: "11 chemin du Bray, 74940 Annecy-le-Vieux" },
+        "louis-armand":   { lat: 45.91986, lng: 6.15620, address: "3 allée Louis de Broglie, 74940 Annecy-le-Vieux" },
+        "airbel":         { lat: 45.91462, lng: 6.11439, address: "2 et 4 rue du Bel Air / 11 boulevard du Fier, 74000 Annecy" },
+        "jean-monnet":    { lat: 45.92312, lng: 6.13195, address: "2 rue Jacqueline Auriol, 74940 Annecy" },
+        "marquisats":     { lat: 45.89338, lng: 6.13464, address: "52 rue des Marquisats, 74000 Annecy" },
+        "zenitude":       { lat: 45.89037, lng: 6.10766, address: "16 rue du Champ de la Taillée, 74600 Seynod" },
+        "estudines":      { lat: 45.89723, lng: 6.11085, address: "8 rue du Rond-Point, 74960 Cran-Gevrier" },
+        "melitte":        { lat: 45.92305, lng: 6.16422, address: "2 allée des Abeilles, 74940 Annecy-le-Vieux" },
+        "tournette":      { lat: 45.89815, lng: 6.11869 },
+        "novel":          { lat: 45.91938, lng: 6.13088 },
+        "romains":        { lat: 45.90780, lng: 6.11959 }
+      }
     }
   };
 })();

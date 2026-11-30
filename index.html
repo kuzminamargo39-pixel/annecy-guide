@@ -495,6 +495,40 @@
         .budget-item .important { margin-top: 16px; padding: 14px 16px; border-radius: var(--r-md); background: var(--geranium-soft); color: var(--geranium-ink); font-size: 14.5px; }
         .budget-item .important strong { display: block; margin-bottom: 2px; }
 
+        /* ---------- Accommodation map ---------- */
+        .map-block { margin-bottom: 44px; }
+        .map-frame { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--stone); box-shadow: var(--shadow-1); background: var(--glacier-soft); }
+        .map { height: 480px; width: 100%; z-index: 0; }
+        @media (max-width: 760px) { .map { height: 380px; } }
+        .map-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--slate); font-weight: 600; }
+        .map-hint { position: absolute; left: 12px; bottom: 12px; z-index: 500; background: rgba(255,255,255,.92); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; color: var(--slate); pointer-events: none; }
+        .map-legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; font-size: 14px; color: var(--slate); align-items: center; }
+        .map-legend span { display: inline-flex; align-items: center; gap: 8px; }
+        .pin-dot { width: 26px; height: 26px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(14,59,67,.35); display: grid; place-items: center; }
+        .pin-dot b { transform: rotate(45deg); color: #fff; font: 700 11px/1 var(--body); }
+        .pin-dot.crous { background: var(--geranium); }
+        .pin-dot.private { background: var(--lake-3); }
+        .pin-dot.fjt { background: var(--ochre); }
+        .pin-dot.fjt b { color: var(--lake); }
+        .pin-campus { width: 38px; height: 38px; border-radius: 10px; background: var(--lake); color: #fff; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(14,59,67,.45); display: grid; place-items: center; }
+        .pin-campus svg { width: 22px; height: 22px; }
+        .map-legend .pin-dot { width: 18px; height: 18px; border-width: 2px; }
+        .map-legend .pin-campus { width: 24px; height: 24px; border-radius: 7px; border-width: 2px; }
+        .map-legend .pin-campus svg { width: 14px; height: 14px; }
+        .leaflet-div-icon.ag-pin { background: transparent; border: 0; }
+        .leaflet-marker-icon:focus-visible { outline: 3px solid var(--lake); outline-offset: 2px; border-radius: 50%; }
+        .leaflet-popup-content-wrapper { border-radius: 16px; box-shadow: var(--shadow-2); }
+        .leaflet-popup-content { margin: 16px 18px; font-family: var(--body); font-size: 14px; line-height: 1.45; min-width: 210px; }
+        .pop h4 { margin: 0 0 2px; font-family: var(--display); font-size: 18px; line-height: 1.15; color: var(--lake); }
+        .pop .pop-tag { font-size: 11.5px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: .06em; }
+        .pop dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 10px 0 12px; }
+        .pop dt { color: var(--slate); }
+        .pop dd { margin: 0; font-weight: 600; }
+        .pop .btn { color: #fff; }
+        .res-links .btn.map-btn { background: var(--glacier-soft); color: var(--lake); border-color: var(--glacier-soft); }
+        .res-links .btn.map-btn:hover { border-color: var(--lake); }
+        .res-links .btn.map-btn svg { width: 15px; height: 15px; }
+
         /* ---------- Coming soon ---------- */
         .soon-panel { padding: 70px 30px; border-radius: var(--r-lg); background: var(--paper); border: 1.5px dashed var(--stone); text-align: center; max-width: 720px; margin: 0 auto; }
         .soon-panel .ico { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--glacier-soft); color: var(--lake); }
@@ -761,6 +795,9 @@
                 space: "Space", distance: "Distance from uni", age: "Age limit", eligibility: "Eligibility", uni: "University",
                 states: { y: "Yes", n: "No", s: "Shared", p: "Depends on room type", q: "Not confirmed", qy: "Not confirmed (most likely yes)", qn: "Not confirmed (most likely no)" },
                 listingsLede: "Rooms and flats from private landlords and other students.",
+                mapTitle: "Map of the residences", mapLede: "Every residence on this page, and the university campus in Annecy-le-Vieux. The type filter above also applies to the map.",
+                mapLoading: "Loading the map…", mapFailed: "The map could not be loaded. Check your connection and reload the page.",
+                mapHint: "Pinch or use + / − to zoom", showCard: "Show details", showOnMap: "Show on map", campus: "University campus", mapLabel: "Map of student residences in Annecy",
                 comingSoon: "Coming soon", footer: "A student guide to Annecy, made by exchange students.",
                 skip: "Skip to content", sections: "Sections", footerLang: "English · Français"
             },
@@ -778,6 +815,9 @@
                 space: "Surface", distance: "Distance de l'université", age: "Limite d'âge", eligibility: "Conditions", uni: "Université",
                 states: { y: "Oui", n: "Non", s: "Partagé", p: "Selon le type de logement", q: "Non confirmé", qy: "Non confirmé (probablement oui)", qn: "Non confirmé (probablement non)" },
                 listingsLede: "Chambres et appartements de propriétaires privés et d'autres étudiants.",
+                mapTitle: "Carte des résidences", mapLede: "Toutes les résidences de cette page, et le campus universitaire d'Annecy-le-Vieux. Le filtre par type ci-dessus s'applique aussi à la carte.",
+                mapLoading: "Chargement de la carte…", mapFailed: "La carte n'a pas pu être chargée. Vérifiez votre connexion et rechargez la page.",
+                mapHint: "Pincez ou utilisez + / − pour zoomer", showCard: "Voir la fiche", showOnMap: "Voir sur la carte", campus: "Campus universitaire", mapLabel: "Carte des résidences étudiantes à Annecy",
                 comingSoon: "Bientôt disponible", footer: "Un guide d'Annecy pour les étudiants, fait par des étudiants en échange.",
                 skip: "Aller au contenu", sections: "Rubriques", footerLang: "English · Français"
             }
@@ -819,6 +859,7 @@
             housing: <><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></>,
             transport: <><rect x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 17.5L7 20.5M15.5 17.5l1.5 3"/><circle cx="8.5" cy="14.3" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.3" r=".6" fill="currentColor"/></>,
             info: <><path d="M12 3.5l7.5 3v5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5v-5z"/><path d="M12 10.5V15M12 7.8v.1"/></>,
+            pin: <><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></>,
             school: <><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c1.5 1.5 3.4 2.2 5.5 2.2s4-.7 5.5-2.2v-4.5M21.5 9.5V15"/></>
         };
         const Icon = ({ id }) => (
@@ -1144,7 +1185,7 @@
 
         /* ---------- Accommodation ---------- */
         const MAX_KM = 6.5;
-        function Residence({ r, lang, u }) {
+        function Residence({ r, lang, u, onShowMap }) {
             const H = HOUSING;
             const grp = H.groups.find(g => g.id === r.group);
             const [first, ...rest] = r.price;
@@ -1153,7 +1194,7 @@
                     <div className="res-top">
                         <div>
                             <h4>{r.name}</h4>
-                            {r.address && <p className="addr">📍 {r.address}</p>}
+                            {(r.address || H.map?.points[r.id]?.address) && <p className="addr">📍 {r.address || H.map.points[r.id].address}</p>}
                         </div>
                         <span className={"grp-tag " + r.group}>{pick(grp.short, lang)}</span>
                     </div>
@@ -1200,10 +1241,121 @@
 
                     <div className="res-links">
                         {r.links.map((l, i) => <a key={i} className={"btn" + (i ? " ghost" : "")} href={l.url} target="_blank" rel="noreferrer">{pick(l.label, lang)} <Ext /></a>)}
+                        {onShowMap && H.map?.points[r.id] && <button type="button" className="btn map-btn" onClick={() => onShowMap(r.id)}><Icon id="pin" />{u.showOnMap}</button>}
                     </div>
                 </article>
             );
         }
+
+        /* Leaflet is only fetched when the Accommodation tab is opened */
+        let leafletPromise = null;
+        function loadLeaflet() {
+            if (window.L) return Promise.resolve(window.L);
+            if (leafletPromise) return leafletPromise;
+            leafletPromise = new Promise((resolve, reject) => {
+                const css = document.createElement("link");
+                css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+                css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="; css.crossOrigin = "";
+                document.head.appendChild(css);
+                const js = document.createElement("script");
+                js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+                js.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="; js.crossOrigin = "";
+                js.onload = () => resolve(window.L);
+                js.onerror = () => { leafletPromise = null; reject(new Error("leaflet")); };
+                document.head.appendChild(js);
+            });
+            return leafletPromise;
+        }
+        const CAMPUS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c1.5 1.5 3.4 2.2 5.5 2.2s4-.7 5.5-2.2v-4.5M21.5 9.5V15"/></svg>';
+        const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        const HousingMap = React.forwardRef(function HousingMap({ lang, u, visibleIds, onShowCard }, ref) {
+            const H = HOUSING;
+            const elRef = useRef(null);
+            const mapRef = useRef(null);
+            const markers = useRef({});
+            const [status, setStatus] = useState("loading");
+            const showCardRef = useRef(onShowCard);
+            showCardRef.current = onShowCard;
+
+            useEffect(() => {
+                let cancelled = false;
+                loadLeaflet().then(L => {
+                    if (cancelled || !elRef.current) return;
+                    const touch = L.Browser.mobile || matchMedia("(pointer: coarse)").matches;
+                    const map = L.map(elRef.current, {
+                        scrollWheelZoom: false,        // never hijack page scrolling
+                        dragging: !touch,              // one finger scrolls the page on phones
+                        tap: false, zoomSnap: 0.5
+                    });
+                    mapRef.current = map;
+                    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                        maxZoom: 19,
+                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                    }).addTo(map);
+                    map.on("focus", () => map.scrollWheelZoom.enable());
+                    map.on("blur", () => map.scrollWheelZoom.disable());
+
+                    const c = H.map.campus;
+                    L.marker([c.lat, c.lng], {
+                        icon: L.divIcon({ className: "ag-pin", html: '<div class="pin-campus">' + CAMPUS_SVG + '</div>', iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor: [0, -18] }),
+                        title: pick(c.name, lang), alt: pick(c.name, lang), zIndexOffset: 1000, riseOnHover: true
+                    }).addTo(map).bindPopup('<div class="pop"><span class="pop-tag">' + escapeHtml(u.campus) + '</span><h4>' + escapeHtml(pick(c.name, lang)) + '</h4><div>' + escapeHtml(c.address) + '</div></div>');
+
+                    H.residences.forEach((r, i) => {
+                        const p = H.map.points[r.id];
+                        if (!p) return;
+                        const grp = H.groups.find(g => g.id === r.group);
+                        const pop = document.createElement("div");
+                        pop.className = "pop";
+                        pop.innerHTML =
+                            '<span class="pop-tag">' + escapeHtml(pick(grp.short, lang)) + '</span>' +
+                            '<h4>' + escapeHtml(r.name) + '</h4>' +
+                            '<dl><dt>' + escapeHtml(u.from) + '</dt><dd>' + escapeHtml(fmtEuro(r.priceFrom, lang)) + ' ' + escapeHtml(u.perMonth) + '</dd>' +
+                            '<dt>' + escapeHtml(u.uni) + '</dt><dd>' + escapeHtml(pick(r.distance, lang)) + '</dd></dl>';
+                        const btn = document.createElement("button");
+                        btn.type = "button"; btn.className = "btn sm"; btn.textContent = u.showCard;
+                        btn.addEventListener("click", () => { map.closePopup(); showCardRef.current(r.id); });
+                        pop.appendChild(btn);
+                        markers.current[r.id] = L.marker([p.lat, p.lng], {
+                            icon: L.divIcon({ className: "ag-pin", html: '<div class="pin-dot ' + r.group + '"><b>' + (i + 1) + '</b></div>', iconSize: [26, 26], iconAnchor: [13, 26], popupAnchor: [0, -26] }),
+                            title: r.name, alt: r.name, riseOnHover: true
+                        }).bindPopup(pop);
+                    });
+                    setStatus("ready");
+                }).catch(() => !cancelled && setStatus("failed"));
+                return () => { cancelled = true; mapRef.current?.remove(); mapRef.current = null; markers.current = {}; };
+            }, []);
+
+            // the type filter decides which markers are on the map; the view fits them
+            useEffect(() => {
+                const map = mapRef.current, L = window.L;
+                if (status !== "ready" || !map) return;
+                const pts = [[H.map.campus.lat, H.map.campus.lng]];
+                Object.entries(markers.current).forEach(([id, m]) => {
+                    if (visibleIds.includes(id)) { m.addTo(map); pts.push(m.getLatLng()); } else m.remove();
+                });
+                map.fitBounds(L.latLngBounds(pts).pad(0.12), { maxZoom: 15 });
+            }, [status, visibleIds.join(",")]);
+
+            React.useImperativeHandle(ref, () => ({
+                focus(id) {
+                    const m = markers.current[id], map = mapRef.current;
+                    if (!m || !map) return;
+                    if (!map.hasLayer(m)) m.addTo(map);
+                    map.setView(m.getLatLng(), Math.max(map.getZoom(), 15), { animate: true });
+                    m.openPopup();
+                }
+            }), []);
+
+            return (
+                <div className="map-frame">
+                    <div className="map" ref={elRef} role="region" aria-label={u.mapLabel} />
+                    {status !== "ready" && <div className="map-loading" role="status">{status === "failed" ? u.mapFailed : u.mapLoading}</div>}
+                    {status === "ready" && <div className="map-hint" aria-hidden="true">{u.mapHint}</div>}
+                </div>
+            );
+        });
 
         function Housing({ lang, u, t, jumpTo }) {
             const H = HOUSING;
@@ -1219,6 +1371,15 @@
             }, [group, sort]);
 
             const grouped = sort === "doc";
+            const mapApi = useRef(null);
+            const mapBlock = useRef(null);
+            const visibleIds = H.residences.filter(r => group === "all" || r.group === group).map(r => r.id);
+            const showCard = (id) => { setView("cards"); jumpTo("res-" + id); };
+            const showOnMap = (id) => {
+                const el = mapBlock.current;
+                if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" });
+                mapApi.current?.focus(id);
+            };
             const amenKeys = Object.keys(H.amenityLabels);
 
             return (
@@ -1250,6 +1411,16 @@
                         </div>
                     </div>
 
+                    <section className="map-block" ref={mapBlock} aria-labelledby="map-title">
+                        <h2 className="sr-only" id="map-title">{u.mapTitle}</h2>
+                        <p className="sub-lede" style={{ margin: "0 0 16px" }}>{u.mapLede}</p>
+                        <HousingMap ref={mapApi} lang={lang} u={u} visibleIds={visibleIds} onShowCard={showCard} />
+                        <div className="map-legend">
+                            {H.groups.map(g => <span key={g.id}><i className={"pin-dot " + g.id} aria-hidden="true" />{pick(g.label, lang)}</span>)}
+                            <span><i className="pin-campus" aria-hidden="true" dangerouslySetInnerHTML={{ __html: CAMPUS_SVG }} />{u.campus}</span>
+                        </div>
+                    </section>
+
                     <div className="state-legend">
                         {["y", "n", "s", "p", "q"].map(s => <span key={s}><StateIcon s={s} label={u.states[s]} />{u.states[s]}</span>)}
                     </div>
@@ -1262,10 +1433,10 @@
                                 return (
                                     <section key={g.id}>
                                         <div className="group-head"><h3>{pick(g.label, lang)}</h3>{g.intro && <p>{pick(g.intro, lang)}</p>}</div>
-                                        <div className="res-grid">{items.map(r => <Residence key={r.id} r={r} lang={lang} u={u} />)}</div>
+                                        <div className="res-grid">{items.map(r => <Residence key={r.id} r={r} lang={lang} u={u} onShowMap={showOnMap} />)}</div>
                                     </section>
                                 );
-                            }) : <div className="res-grid">{list.map(r => <Residence key={r.id} r={r} lang={lang} u={u} />)}</div>}
+                            }) : <div className="res-grid">{list.map(r => <Residence key={r.id} r={r} lang={lang} u={u} onShowMap={showOnMap} />)}</div>}
                         </div>
                     ) : (
                         <div className="block compare-wrap">
