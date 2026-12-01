@@ -147,7 +147,7 @@
 
         /* ---------- Hero: the word and its reflection in the lake ---------- */
         .hero {
-            position: relative; min-height: min(92vh, 860px); overflow: hidden;
+            position: relative; min-height: min(92vh, 860px); overflow: hidden; padding-top: 112px; /* the header never covers the hero text */
             display: grid; align-items: end;
             background: var(--lake);
             color: #fff;
@@ -173,7 +173,7 @@
         .hero-word {
             font-family: var(--display);
             font-weight: 800; font-stretch: 78%;
-            font-size: clamp(88px, 21vw, 300px);
+            font-size: clamp(64px, min(21vw, 30vh), 300px);
             line-height: .8; letter-spacing: -0.045em;
             margin: 0; display: flex;
         }
@@ -181,7 +181,7 @@
         @keyframes rise { to { opacity: 1; transform: none; } }
         .reflection {
             font-family: var(--display); font-weight: 800; font-stretch: 78%;
-            font-size: clamp(88px, 21vw, 300px); line-height: .8; letter-spacing: -0.045em;
+            font-size: clamp(64px, min(21vw, 30vh), 300px); line-height: .8; letter-spacing: -0.045em;
             height: .46em; overflow: hidden;
             color: var(--glacier);
             opacity: 0; animation: fadeIn 1.6s var(--ease) .9s forwards;
