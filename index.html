@@ -23,11 +23,13 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
     <!-- Content sections kept in their own files so colleagues' content is easy to update -->
-    <script src="data/food.js?v=2026-12-01"></script>
-    <script src="data/housing.js?v=2026-12-01"></script>
-    <script src="data/activities.js?v=2026-12-01"></script>
-    <script src="data/trips.js?v=2026-12-01"></script>
-    <script src="data/transport.js?v=2026-12-01"></script>
+    <script src="data/food.js?v=2026-12-01b"></script>
+    <script src="data/housing.js?v=2026-12-01b"></script>
+    <script src="data/activities.js?v=2026-12-01b"></script>
+    <script src="data/trips.js?v=2026-12-01b"></script>
+    <script src="data/transport.js?v=2026-12-01b"></script>
+    <script src="data/info.js?v=2026-12-01b"></script>
+    <script src="data/university.js?v=2026-12-01b"></script>
 
     <style>
         /* Palette: the lake (deep teal + glacier turquoise), Alpine snow,
@@ -590,6 +592,74 @@
         .recommend li::before { content: counter(r, decimal-leading-zero); font-family: var(--display); font-weight: 700; color: var(--glacier); }
         @media (max-width: 760px) { .recommend ol { grid-template-columns: 1fr; } .recommend { padding: 24px; } }
 
+        /* ---------- Important Info & University ---------- */
+        .sos-grid { display: grid; grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 30px; }
+        .sos { display: grid; align-content: start; gap: 4px; padding: 18px; border-radius: var(--r-md); background: var(--paper); border: 1px solid var(--stone); text-decoration: none; color: var(--granite); box-shadow: var(--shadow-1); transition: transform .25s var(--ease), border-color .2s; }
+        .sos:hover { transform: translateY(-3px); border-color: var(--geranium); color: var(--granite); }
+        .sos strong { font-family: var(--display); font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: -0.03em; color: var(--geranium); }
+        .sos-label { font-weight: 700; font-size: 14.5px; }
+        .sos-text { font-size: 13.5px; color: var(--slate); }
+        .sos.main { background: var(--geranium); border-color: var(--geranium); color: #fff; }
+        .sos.main strong { color: #fff; font-size: 64px; }
+        .sos.main .sos-text { color: #FBE3DC; }
+        .sos.main:hover { color: #fff; border-color: var(--geranium-ink); }
+        @media (max-width: 960px) { .sos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sos.main { grid-column: 1 / -1; } }
+        .tr-side .photo-rows.side { margin-top: 0; }
+        .tips-grid.one { grid-template-columns: 1fr; margin-bottom: 6px; }
+        .callout { display: grid; gap: 2px; margin-top: 18px; padding: 14px 18px; border-radius: var(--r-md); background: var(--geranium-soft); color: var(--geranium-ink); border-left: 4px solid var(--geranium); max-width: 70ch; }
+        .callout.info { background: var(--ochre-soft); color: var(--ochre-ink); border-left-color: var(--ochre); }
+        .glossary { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .glossary div { background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-md); padding: 14px 16px; }
+        .glossary dt { font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--lake); line-height: 1.1; }
+        .glossary dd { margin: 4px 0 0; color: var(--slate); font-size: 14.5px; }
+        @media (max-width: 560px) { .glossary { grid-template-columns: 1fr; } }
+        .phrases { margin-top: 22px; }
+        .phrases ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+        .phrases li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 16px; border-radius: 12px; background: var(--lake); color: #D6EBE7; }
+        .phrases li span:first-child { font-family: var(--serif); font-style: italic; font-size: 20px; color: #fff; }
+        .example-card { margin-top: 18px; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-lg); padding: 20px 22px; box-shadow: var(--shadow-1); }
+        .example-card .tb-sub { display: block; margin: 0 0 4px; }
+        .example-card h4 { font-family: var(--display); font-size: 21px; margin: 0 0 10px; color: var(--lake); }
+        .example-card dl { margin: 0; display: grid; gap: 6px; }
+        .example-card dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; font-size: 15px; }
+        .example-card dt { color: var(--slate); font-weight: 600; }
+        .example-card dd { margin: 0; overflow-wrap: anywhere; }
+        .doc-check { background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-lg); padding: 20px; box-shadow: var(--shadow-1); }
+        .doc-progress { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; font-size: 14px; color: var(--slate); margin-bottom: 14px; position: relative; padding-bottom: 14px; }
+        .doc-progress strong { font-family: var(--display); color: var(--lake); font-size: 16px; }
+        .doc-progress i { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-radius: 6px; background: var(--mist); overflow: hidden; }
+        .doc-progress i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--glacier), var(--lake-3)); transform-origin: 0 50%; transform: scaleX(var(--p)); transition: transform .5s var(--ease); }
+        .doc-check ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+        .doc-check label { display: flex; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 12px; cursor: pointer; transition: background .2s; font-weight: 600; }
+        .doc-check label:hover { background: var(--snow); }
+        .doc-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .doc-check .box { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--lake-3); display: grid; place-items: center; transition: background .2s, transform .25s cubic-bezier(.3,1.6,.5,1); }
+        .doc-check label.on .box { background: var(--lake) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.3 2.3 4.8-5' stroke='%23fff' stroke-width='1.9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; border-color: var(--lake); transform: scale(1.08); }
+        .doc-check label.on > span:last-child { color: var(--slate); text-decoration: line-through; text-decoration-color: var(--glacier); }
+        .doc-check input:focus-visible + .box { outline: 3px solid var(--lake-3); outline-offset: 3px; }
+
+        .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .people .office { grid-column: 1 / -1; align-items: center; }
+        @media (max-width: 760px) { .people { grid-template-columns: 1fr; } }
+        .person { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--r-lg); padding: 20px; box-shadow: var(--shadow-1); }
+        .avatar { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--glacier), var(--lake-3)); color: #fff; font-family: var(--display); font-weight: 700; font-size: 20px; }
+        .person h3 { margin: 0; font-family: var(--display); font-size: 20px; color: var(--lake); }
+        .person p { margin: 4px 0 12px; color: var(--slate); font-size: 14.5px; }
+        .person-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .person-links .btn { overflow-wrap: anywhere; text-align: left; }
+        .person-links .btn svg { width: 16px; height: 16px; flex: none; }
+        .person.office { background: var(--lake); border-color: var(--lake); color: #fff; grid-template-columns: 96px minmax(0, 1fr); }
+        .person.office h3 { color: #fff; }
+        .person.office p { color: #D6EBE7; margin-bottom: 0; }
+        .room { display: grid; place-items: center; align-content: center; width: 96px; height: 96px; border-radius: 20px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
+        .room small { font-family: var(--body); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--glacier); }
+        .fare strong.sm { font-size: 21px; letter-spacing: -0.01em; line-height: 1.2; }
+        .uni-text { margin: 0 0 16px; max-width: 66ch; font-size: 16.5px; }
+        .welcome-link { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 30px; padding: 18px 22px; border-radius: var(--r-lg); background: var(--glacier-soft); color: var(--lake); font-weight: 700; font-size: 16px; transition: background .2s; }
+        .welcome-link:hover { background: #CFEBE5; }
+        .welcome-link > span:nth-child(2) { flex: 1; }
+        .welcome-link:focus-visible { outline: 3px solid var(--lake-3); outline-offset: 3px; }
+
         /* ---------- Food & Shopping ---------- */
         .legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 12px; }
         .legend div { display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: var(--slate); white-space: nowrap; }
@@ -640,6 +710,7 @@
         .zoom img { width: 100%; height: 100%; display: block; object-fit: contain; transition: transform .6s var(--ease); }
         .zoom:hover img { transform: scale(1.025); }
         .zoom:focus-visible { outline-offset: -4px; }
+        .dish-tip { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0 !important; padding: 9px 12px; border-radius: 12px; background: var(--ochre-soft); color: var(--ochre-ink) !important; font-size: 14.5px; }
         .tip-photo { margin: 14px 0 0; max-width: 240px; }
         .tip-photo .zoom { border-radius: 12px; box-shadow: var(--shadow-1); }
         .tip-photo figcaption { font-size: 12.5px; color: var(--slate); margin-top: 6px; }
@@ -1172,7 +1243,7 @@
 
         const FOOD = window.FOOD_DATA || null;
         const HOUSING = window.HOUSING_DATA || null;
-        const READY = { orientation: true, activities: true, trips: true, food: !!FOOD, housing: !!HOUSING, transport: !!window.TRANSPORT_DATA };
+        const READY = { orientation: true, activities: true, trips: true, food: !!FOOD, housing: !!HOUSING, transport: !!window.TRANSPORT_DATA, info: !!window.INFO_DATA, school: !!window.UNIVERSITY_DATA };
 
         /* ---------- helpers ---------- */
         const pick = (v, lang) => (v && typeof v === "object" && !Array.isArray(v) && ("en" in v)) ? (v[lang] ?? v.en) : v;
@@ -1266,6 +1337,18 @@
                 out.push({ tab: "transport", id: "tr-" + sec.id, title: pick(sec.title, lang), sub: pick(sec.lede, lang) });
                 (sec.prices || []).forEach(p => out.push({ tab: "transport", id: "tr-" + sec.id, title: pick(p.label, lang), sub: (lang === "en" ? p.en : p.value) + " · " + pick(sec.title, lang) }));
                 (sec.links || []).forEach(l => out.push({ tab: "transport", id: "tr-" + sec.id, title: l.label, sub: pick(sec.title, lang) }));
+            });
+            if (window.INFO_DATA) window.INFO_DATA.sections.forEach(sec => {
+                out.push({ tab: "info", id: "info-" + sec.id, title: pick(sec.title, lang), sub: pick(sec.lede, lang) });
+                (sec.numbers || []).forEach(x => out.push({ tab: "info", id: "info-" + sec.id, title: x.n + " — " + pick(x.label, lang), sub: pick(x.text, lang) }));
+                (sec.glossary || []).forEach(g => out.push({ tab: "info", id: "info-" + sec.id, title: g.fr, sub: pick(g.text, lang) }));
+            });
+            if (window.UNIVERSITY_DATA) window.UNIVERSITY_DATA.sections.forEach(sec => {
+                out.push({ tab: "school", id: "uni-" + sec.id, title: pick(sec.title, lang), sub: pick(sec.text || window.UNIVERSITY_DATA.lede, lang) });
+                (sec.people || []).forEach(x => out.push({ tab: "school", id: "uni-" + sec.id, title: x.name, sub: pick(x.role, lang) }));
+                if (sec.ru) out.push({ tab: "school", id: "uni-" + sec.id, title: pick(sec.ru.name, lang), sub: sec.ru.price + " · " + pick(sec.ru.hours, lang) });
+                if (sec.izly) out.push({ tab: "school", id: "uni-" + sec.id, title: "Izly", sub: pick(sec.izly.text, lang) });
+                if (sec.office) out.push({ tab: "school", id: "uni-" + sec.id, title: pick(sec.office.name, lang), sub: "A262" });
             });
             if (FOOD) FOOD.categories.forEach(c => {
                 const items = c.tiers ? c.tiers.flatMap(x => x.items) : c.items;
@@ -1821,6 +1904,227 @@
             );
         }
 
+        /* ---------- Important Info & University (content in data/info.js, data/university.js) ---------- */
+        const INFO = window.INFO_DATA || null;
+        const UNI = window.UNIVERSITY_DATA || null;
+        const SMALL_ICONS = {
+            phone: <path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>,
+            card: <><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></>,
+            cross: <><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M7.5 12h9"/></>,
+            flag: <><path d="M5 21V4M5 4.5h11l-2 4 2 4H5"/></>,
+            shield: <><path d="M12 3.5l7.5 3v5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5v-5z"/><path d="M9 12l2 2 4-4"/></>,
+            check: <><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></>,
+            people: <><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.4c2.6-.4 4.9 1.2 5.5 4.6"/></>,
+            food: <><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1-3 3.5-3 7 0 1.7.9 2.5 3 2.5"/></>,
+            sport: <><circle cx="12" cy="12" r="9"/><path d="M12 3c-2.5 3-2.5 15 0 18M3.5 9.5c5 1.5 12 1.5 17 0M3.5 14.5c5-1.5 12-1.5 17 0"/></>,
+            mail: <><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></>
+        };
+        const SmallIcon = ({ id }) => (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{SMALL_ICONS[id]}</svg>
+        );
+        const SectionHead = ({ id, n, icon, title, lede }) => (
+            <div className="tr-head">
+                <span className="tr-ico"><SmallIcon id={icon} /></span>
+                <div>
+                    <p className="tr-num">{String(n).padStart(2, "0")}</p>
+                    <h2 id={id + "-h"}>{title}</h2>
+                    {lede && <p className="tr-lede">{lede}</p>}
+                </div>
+            </div>
+        );
+        const Callout = ({ label, children, tone = "warn" }) => (
+            <div className={"callout " + tone} role="note"><strong>{label}</strong><span>{children}</span></div>
+        );
+
+        function Checklist({ id, items, lang, L }) {
+            const key = "ag-check-" + id;
+            const [done, setDone] = useState(() => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; } });
+            useEffect(() => { try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {} }, [done]);
+            const toggle = (i) => setDone(d => d.includes(i) ? d.filter(x => x !== i) : [...d, i]);
+            return (
+                <div className="doc-check">
+                    <div className="doc-progress">
+                        <span>{pick(L.checklistHint, lang)}</span>
+                        <strong>{done.length} / {items.length} {pick(L.done, lang)}</strong>
+                        <i style={{ "--p": done.length / items.length }} aria-hidden="true" />
+                    </div>
+                    <ul>
+                        {items.map((it, i) => (
+                            <li key={i}>
+                                <label className={done.includes(i) ? "on" : ""}>
+                                    <input type="checkbox" checked={done.includes(i)} onChange={() => toggle(i)} />
+                                    <span className="box" aria-hidden="true" />
+                                    <span>{pick(it, lang)}</span>
+                                </label>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            );
+        }
+
+        function Info({ t, u, lang }) {
+            const D = INFO, L = D.labels;
+            return (
+                <div className="wrap panel">
+                    <PanelHead t={t} tab="info" title={t.nav.find(n => n.id === "info").label}>
+                        <p className="panel-lede">{pick(D.title, lang)}</p>
+                    </PanelHead>
+                    <OnPage u={u} items={D.sections.map(s => ({ id: "info-" + s.id, label: pick(s.title, lang) }))} />
+
+                    {D.sections.map((s, i) => (
+                        <section className="tr-section" key={s.id} id={"info-" + s.id} aria-labelledby={"info-" + s.id + "-h"}>
+                            <SectionHead id={"info-" + s.id} n={i + 1} icon={s.icon} title={pick(s.title, lang)} lede={pick(s.lede, lang)} />
+
+                            {s.numbers && (
+                                <div className="sos-grid">
+                                    {s.numbers.map(x => (
+                                        <a key={x.n} className={"sos" + (x.main ? " main" : "")} href={"tel:" + x.n} aria-label={pick(L.call, lang) + " " + x.n + " — " + pick(x.label, lang)}>
+                                            <strong>{x.n}</strong>
+                                            <span className="sos-label">{pick(x.label, lang)}</span>
+                                            <span className="sos-text">{pick(x.text, lang)}</span>
+                                        </a>
+                                    ))}
+                                </div>
+                            )}
+
+                            <div className={"tr-body" + (s.photos ? " with-side" : "")}>
+                                <div>
+                                    {s.tipsTitle && <h3 className="tb-sub">{pick(s.tipsTitle, lang)}</h3>}
+                                    {s.tips && <ul className="dot-list tr-points">{s.tips.map((x, k) => <li key={k}>{pick(x, lang)}</li>)}</ul>}
+                                    {s.items && <dl className="tips-grid one">{s.items.map((x, k) => <div key={k}><dt>{pick(x.label, lang)}</dt><dd>{pick(x.text, lang)}</dd></div>)}</dl>}
+                                    {s.glossary && (
+                                        <dl className="glossary">
+                                            {s.glossary.map((g, k) => <div key={k}><dt lang="fr">{g.fr}</dt><dd>{pick(g.text, lang)}</dd></div>)}
+                                        </dl>
+                                    )}
+                                    {s.example && (
+                                        <div className="example-card">
+                                            <span className="tb-sub">{pick(L.example, lang)}</span>
+                                            <h4>{pick(s.example.name, lang)}</h4>
+                                            <dl>
+                                                <div><dt>{pick(L.address, lang)}</dt><dd>{s.example.address}</dd></div>
+                                                <div><dt>{pick(L.phone, lang)}</dt><dd><a href={"tel:" + s.example.phone.replace(/\s/g, "")}>{s.example.phone}</a></dd></div>
+                                                <div><dt>{pick(L.email, lang)}</dt><dd><a href={"mailto:" + s.example.email}>{s.example.email}</a></dd></div>
+                                            </dl>
+                                        </div>
+                                    )}
+                                    {s.note && <p className="sub-lede" style={{ margin: "14px 0 0" }}>{pick(s.note, lang)}</p>}
+                                    {s.checklist && <Checklist id={s.id} items={s.checklist} lang={lang} L={L} />}
+                                    {s.important && <Callout label={pick(s.importantLabel || L.important, lang)}>{pick(s.important, lang)}</Callout>}
+                                    {s.phrases && (
+                                        <div className="phrases">
+                                            <h3 className="tb-sub">{pick(L.phrases, lang)}</h3>
+                                            <ul>{s.phrases.map((p, k) => <li key={k}><span lang="fr">{p.fr}</span><span>{p.en}</span></li>)}</ul>
+                                        </div>
+                                    )}
+                                    {s.link && (
+                                        <div className="tr-links">
+                                            <a className="btn" href={s.link} target="_blank" rel="noreferrer">{pick(L.official, lang)}: {s.link.replace(/^https:\/\/(www\.)?/, "").split("/")[0]} <Ext /></a>
+                                        </div>
+                                    )}
+                                </div>
+                                {s.photos && <aside className="tr-side"><Photos photos={s.photos} lang={lang} className="side" /></aside>}
+                            </div>
+                        </section>
+                    ))}
+                </div>
+            );
+        }
+
+        function University({ t, u, lang, goTab }) {
+            const D = UNI, L = D.labels;
+            const [contacts, eat, health, sport] = D.sections;
+            const initials = (n) => n.split(/\s+/).map(w => w[0]).join("").slice(0, 2);
+            return (
+                <div className="wrap panel">
+                    <PanelHead t={t} tab="school" title={t.nav.find(n => n.id === "school").label}>
+                        <p className="panel-lede">{pick(D.lede, lang)}</p>
+                    </PanelHead>
+                    <OnPage u={u} items={D.sections.map(s => ({ id: "uni-" + s.id, label: pick(s.title, lang) }))} />
+
+                    <section className="tr-section" id="uni-contacts" aria-labelledby="uni-contacts-h">
+                        <SectionHead id="uni-contacts" n={1} icon={contacts.icon} title={pick(contacts.title, lang)} />
+                        <div className="people">
+                            {contacts.people.map(p => (
+                                <article className="person" key={p.email}>
+                                    <span className="avatar" aria-hidden="true">{initials(p.name)}</span>
+                                    <div>
+                                        <h3>{p.name}</h3>
+                                        <p>{pick(p.role, lang)}</p>
+                                        <div className="person-links">
+                                            <a className="btn sm" href={"mailto:" + p.email}><SmallIcon id="mail" />{p.email}</a>
+                                            {p.phone && <a className="btn sm ghost" href={"tel:" + p.tel}><SmallIcon id="phone" />{p.phone}</a>}
+                                        </div>
+                                    </div>
+                                </article>
+                            ))}
+                            <article className="person office">
+                                <span className="room"><small>{pick(L.where, lang)}</small>{contacts.office.room}</span>
+                                <div>
+                                    <h3>{pick(contacts.office.name, lang)}</h3>
+                                    <p>{pick(contacts.office.text, lang)}</p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section className="tr-section" id="uni-eat" aria-labelledby="uni-eat-h">
+                        <SectionHead id="uni-eat" n={2} icon={eat.icon} title={pick(eat.title, lang)} />
+                        <div className="fare-cards">
+                            <div className="fare hi">
+                                <span className="fare-label">{pick(eat.ru.name, lang)} · {pick(L.price, lang)}</span>
+                                <strong>{eat.ru.price}</strong>
+                                <span className="fare-note">{eat.ru.address}</span>
+                            </div>
+                            <div className="fare">
+                                <span className="fare-label">{pick(L.hours, lang)} · RU</span>
+                                <strong className="sm">{pick(eat.ru.hours, lang)}</strong>
+                            </div>
+                            <div className="fare">
+                                <span className="fare-label">{pick(eat.cafeteria.name, lang)}</span>
+                                <strong className="sm">{pick(eat.cafeteria.hours, lang)}</strong>
+                                <span className="fare-note">{pick(eat.cafeteria.text, lang)}</span>
+                            </div>
+                        </div>
+                        <ul className="dot-list tr-points">
+                            <li>{pick(eat.izly.text, lang)}</li>
+                        </ul>
+                        <div className="tip"><span aria-hidden="true">⏰</span>{pick(eat.busy, lang)}</div>
+                        <div className="tr-links"><a className="btn" href={eat.izly.url} target="_blank" rel="noreferrer">Izly <Ext /></a></div>
+                    </section>
+
+                    <section className="tr-section" id="uni-health" aria-labelledby="uni-health-h">
+                        <SectionHead id="uni-health" n={3} icon={health.icon} title={pick(health.title, lang)} />
+                        <p className="uni-text">{pick(health.text, lang)}</p>
+                        <div className="person-links">
+                            <a className="btn" href={"tel:" + health.tel}><SmallIcon id="phone" />{health.phone}</a>
+                            <a className="btn ghost" href={"mailto:" + health.email}><SmallIcon id="mail" />{health.email}</a>
+                        </div>
+                        <ul className="dot-list tr-points" style={{ marginTop: 18 }}><li>{pick(health.ehic, lang)}</li></ul>
+                        <Callout label="112 · 15">{pick(health.emergency, lang)}</Callout>
+                    </section>
+
+                    <section className="tr-section" id="uni-sport" aria-labelledby="uni-sport-h">
+                        <SectionHead id="uni-sport" n={4} icon={sport.icon} title={pick(sport.title, lang)} lede={pick(sport.text, lang)} />
+                        <div className="fare-cards">
+                            {sport.stats.map((x, k) => (
+                                <div className={"fare" + (k === 2 ? " hi" : "")} key={k}><strong>{pick(x.value, lang)}</strong><span className="fare-note">{pick(x.label, lang)}</span></div>
+                            ))}
+                        </div>
+                        <ul className="dot-list tr-points"><li>{pick(sport.register, lang)}</li><li>{pick(sport.date, lang)}</li></ul>
+                        <div className="tr-links"><a className="btn" href={sport.link.url} target="_blank" rel="noreferrer">{pick(sport.link.label, lang)} <Ext /></a></div>
+                    </section>
+
+                    <button type="button" className="welcome-link" onClick={() => goTab("orientation")}>
+                        <span className="tr-jump-ico"><Icon id="orientation" /></span>
+                        <span>{pick(L.welcome, lang)}</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+            );
+        }
+
         /* ---------- Food & Shopping ---------- */
         /* Photo viewer shared by Food and Trips: any component can open it */
         const openLightbox = (detail) => window.dispatchEvent(new CustomEvent("ag-lightbox", { detail }));
@@ -1873,6 +2177,7 @@
                 <li className="menu-item" id={"food-" + slug(pick(item.name, "en"))}>
                     <div className="menu-row"><h4>{pick(item.name, lang)}</h4><span className="dots" aria-hidden="true" /><span className="price">{item.price}</span></div>
                     <p>{pick(item.desc, lang)}</p>
+                    {item.tip && <p className="dish-tip"><span aria-hidden="true">💡</span><span><strong>{pick(item.tip.label, lang)}:</strong> {item.tip.text}</span></p>}
                 </li>
             );
         }
@@ -1890,6 +2195,7 @@
                     <div className="pc-body">
                         <div className="menu-row"><h4>{name}</h4><span className="dots" aria-hidden="true" /><span className="price">{item.price}</span></div>
                         <p>{pick(item.desc, lang)}</p>
+                        {item.tip && <p className="dish-tip"><span aria-hidden="true">💡</span><span><strong>{pick(item.tip.label, lang)}:</strong> {item.tip.text}</span></p>}
                     </div>
                 </article>
             );
@@ -2357,7 +2663,9 @@
             [".trip-foot", ""], [".tier-side", "rv-left"], [".menu-item", ""], [".feature-card", ""], [".legend", ""], [".map-frame", "rv-zoom"],
             [".map-legend", ""], [".group-head", "rv-left"], [".res", ""], [".compare-wrap", ""], [".listing-hero", ""], [".listing", ""],
             [".budget-item", ""], [".tr-jump a", ""], [".tr-head", "rv-left"], [".fare", ""], [".tr-body", ""], [".recommend", "rv-zoom"],
-            [".soon-panel", "rv-zoom"], [".toolbar", ""], [".h-toolbar", ""], [".state-legend", ""]
+            [".soon-panel", "rv-zoom"], [".toolbar", ""], [".h-toolbar", ""], [".state-legend", ""],
+            [".sos", "rv-zoom"], [".glossary > div", ""], [".person", ""], [".doc-check", ""], [".example-card", ""], [".phrases li", "rv-left"],
+            [".callout", ""], [".welcome-link", ""], [".uni-text", ""]
         ];
         const COUNT = ".fare strong, .pass strong, .hike-stats dd, .res-price .from";
 
@@ -2631,6 +2939,8 @@
             else if (tab === "food" && FOOD) content = <Food lang={lang} u={u} cat={foodCat} setCat={setFoodCat} />;
             else if (tab === "housing" && HOUSING) content = <Housing lang={lang} u={u} t={t} jumpTo={jumpTo} />;
             else if (tab === "transport" && TRANSPORT) content = <Transport t={t} lang={lang} goTo={goTo} />;
+            else if (tab === "info" && INFO) content = <Info t={t} u={u} lang={lang} />;
+            else if (tab === "school" && UNI) content = <University t={t} u={u} lang={lang} goTab={goTab} />;
             else content = <ComingSoon t={t} u={u} tab={tab} />;
 
             return (
