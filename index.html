@@ -331,6 +331,11 @@
         .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
         .facts li { padding: 11px 0; border-bottom: 1px solid var(--mist); font-size: 15px; }
         .facts li:last-child { border: 0; }
+        .event-photos { grid-column: 1 / -1; margin: 4px 0 0; }
+        .event-photos .photo-rows { margin-top: 0; max-width: none; }
+        .event-photos .photo-row { gap: 10px; }
+        .event-photos .zoom { border-radius: 14px; }
+        .event-photos figcaption { margin-top: 10px; font-size: 13.5px; color: var(--slate); font-style: italic; font-family: var(--serif); font-size: 17px; }
         .register { margin-top: 22px; padding: 18px 20px; border-radius: var(--r-md); background: var(--snow); }
         .register h4 { margin: 0 0 6px; font-size: 15px; color: var(--lake); }
         .register p { font-size: 14.5px; }
@@ -1217,7 +1222,7 @@
                 mapLoading: "Loading the map…", mapFailed: "The map could not be loaded. Check your connection and reload the page.",
                 mapHint: "Pinch or use + / − to zoom", residences: "Residences", showCard: "Show details", showOnMap: "Show on map", campus: "University campus", mapLabel: "Map of student residences in Annecy",
                 comingSoon: "Coming soon", footer: "A student guide to Annecy, made by exchange students.",
-                skip: "Skip to content", sections: "Sections", footerLang: "English · Français", closeBtn: "Close", language: "Language", backTop: "Back to top", onThisPage: "On this page"
+                skip: "Skip to content", sections: "Sections", winPhotos: "Via ferrata during the integration weekend", footerLang: "English · Français", closeBtn: "Close", language: "Language", backTop: "Back to top", onThisPage: "On this page"
             },
             fr: {
                 search: "Rechercher", searchPh: "Lieux, résidences, plages…", noResults: "Aucun résultat. Essayez un nom de lieu, comme « Bounty » ou « Jean Monnet ».",
@@ -1237,7 +1242,7 @@
                 mapLoading: "Chargement de la carte…", mapFailed: "La carte n'a pas pu être chargée. Vérifiez votre connexion et rechargez la page.",
                 mapHint: "Pincez ou utilisez + / − pour zoomer", residences: "Résidences", showCard: "Voir la fiche", showOnMap: "Voir sur la carte", campus: "Campus universitaire", mapLabel: "Carte des résidences étudiantes à Annecy",
                 comingSoon: "Bientôt disponible", footer: "Un guide d'Annecy pour les étudiants, fait par des étudiants en échange.",
-                skip: "Aller au contenu", sections: "Rubriques", footerLang: "English · Français", closeBtn: "Fermer", language: "Langue", backTop: "Retour en haut", onThisPage: "Sur cette page"
+                skip: "Aller au contenu", sections: "Rubriques", winPhotos: "Via ferrata pendant le week-end d'intégration", footerLang: "English · Français", closeBtn: "Fermer", language: "Langue", backTop: "Retour en haut", onThisPage: "Sur cette page"
             }
         };
 
@@ -1422,7 +1427,16 @@
             return <h2 className="h2">{em && <span className="em" aria-hidden="true">{em}</span>}{text}</h2>;
         };
 
-        function Orientation({ t, u }) {
+        /* Photos from the integration weekend (via ferrata), sent by the team */
+        const WIN_PHOTOS = [1, 2, 3].map(n => ({
+            src: "img/welcome/win-via-ferrata-" + n + ".webp", w: 720, h: 960,
+            alt: {
+                en: ["Students on a via ferrata above the forest, seen from above", "A student smiling on the via ferrata, the group climbing behind her", "Climbers on the via ferrata above a turquoise mountain lake"][n - 1],
+                fr: ["Des étudiants sur une via ferrata au-dessus de la forêt, vus d'en haut", "Une étudiante sourit sur la via ferrata, le groupe grimpe derrière elle", "Des grimpeurs sur la via ferrata au-dessus d'un lac de montagne turquoise"][n - 1]
+            }
+        }));
+
+        function Orientation({ t, u, lang }) {
             const o = t.orientation;
             return (
                 <div className="wrap panel">
@@ -1444,6 +1458,12 @@
                                         </div>
                                     </div>
                                     <ul className="facts">{ev.details.map((d, k) => <li key={k}>{d}</li>)}</ul>
+                                    {key === "win" && (
+                                        <figure className="event-photos">
+                                            <Photos photos={WIN_PHOTOS} lang={lang} />
+                                            <figcaption>{u.winPhotos}</figcaption>
+                                        </figure>
+                                    )}
                                 </article>
                             </li>
                         ))}
@@ -2656,7 +2676,7 @@
         const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const FINE_POINTER = matchMedia("(hover: hover) and (pointer: fine)").matches;
         const REVEAL = [
-            [".on-page", ""], [".h2", "rv-left"], [".sub-lede", ""], [".event", ""], [".rental", ""], [".photo-card", ""], [".tip", ""],
+            [".on-page", ""], [".h2", "rv-left"], [".sub-lede", ""], [".event", ""], [".event-photos .photo-row", ""], [".rental", ""], [".photo-card", ""], [".tip", ""],
             [".ski", ""], [".trip-cover", "rv-zoom"], [".trip-hero-img", "rv-zoom"], [".trip-hero-text", ""], [".tb-title", "rv-left"],
             [".mode", ""], [".hike-stats", ""], [".table-wrap", ""], [".check-list li", ""], [".num-list li", ""], [".place-card", ""],
             [".place", ""], [".highlight", ""], [".photo-row", ""], [".tips-grid > div", ""], [".dish-chips", ""], [".fest li", ""],
@@ -2933,7 +2953,7 @@
             const big = word.pop(), kicker = word.join(" ");
 
             let content;
-            if (tab === "orientation") content = <Orientation t={t} u={u} />;
+            if (tab === "orientation") content = <Orientation t={t} u={u} lang={lang} />;
             else if (tab === "activities") content = <Activities t={t} u={u} lang={lang} goTab={goTab} />;
             else if (tab === "trips") content = <Trips t={t} u={u} lang={lang} goTab={goTab} />;
             else if (tab === "food" && FOOD) content = <Food lang={lang} u={u} cat={foodCat} setCat={setFoodCat} />;
